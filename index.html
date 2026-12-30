@@ -618,6 +618,84 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
   .live-dot::after{display:none}
 }
 
+/* ===== v8: 一国一页分区录入 / 自动保存 / 发布动态 ===== */
+.entry-bar{position:sticky;top:48px;z-index:26;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;box-shadow:0 4px 14px rgba(31,35,41,.06)}
+.entry-bar select{border:1px solid #d5dde8;border-radius:6px;padding:6px 9px;background:#fff;max-width:180px}
+.autosave{font-size:12px;color:var(--green);font-weight:600;white-space:nowrap}
+.autosave.saving{color:var(--amber)}
+.pending-chip{font-size:12px;color:var(--amber);background:#fdf6e8;border:1px solid #f0dfb8;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pending-chip.none{color:var(--ink3);background:#f7f9fc;border-color:var(--line)}
+.entry-bar .spacer{flex:1}
+.comp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.comp-chip{border:1px solid var(--line);background:#fbfdff;border-radius:99px;padding:3px 11px;font-size:12px;color:var(--ink2)}
+.comp-chip:hover{border-color:var(--brand);color:var(--brand)}
+.comp-chip b{color:var(--brand)}
+.comp-chip.risk b{color:var(--amber)}
+.sec-block{margin-bottom:14px;scroll-margin-top:150px}
+.sec-block .sec-head h2 .sec-no{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.partner-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.partner-tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;text-align:left}
+.partner-tab:hover{border-color:var(--brand)}
+.partner-tab.on{border-color:var(--brand);background:#f2f6ff;box-shadow:inset 0 0 0 1px var(--brand);font-weight:700}
+.partner-tab .demo-tag,.demo-tag{font-size:11px;color:var(--amber);border:1px solid #d9b96a;border-radius:4px;padding:0 5px;margin-left:6px;font-weight:400;background:#fdfaf2}
+.partner-tab .pt-sub{display:block;font-size:11px;color:var(--ink3);font-weight:400}
+.field.demo-field input,.field.demo-field select,.field.demo-field textarea{background:#fdfaf2;border-style:dashed}
+.field .demo-mark{font-size:11px;color:var(--amber);font-weight:400;margin-left:6px}
+.field.missing-flash input,.field.missing-flash select,.field.missing-flash textarea,.q-item.missing-flash textarea{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(217,43,43,.18)}
+.flash-block{box-shadow:0 0 0 2px rgba(217,43,43,.35)}
+.ev.highlight .ev-card,.row-ev.highlight,.feed-item.highlight{border-color:var(--red);background:#fff8f7;box-shadow:0 0 0 2px rgba(217,43,43,.25)}
+.judge-toggle-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.change-list{border:1px solid var(--line);border-radius:8px;background:#fbfdff;padding:10px 14px;font-size:12.5px;max-height:180px;overflow:auto}
+.change-list li{margin:3px 0}
+.publish-note{font-size:12px;color:var(--ink2)}
+@media(max-width:760px){
+  .navbar{position:static}
+  .entry-bar{top:48px;padding:9px 10px}
+  .entry-bar select{max-width:46vw}
+  .entry-bar .btn{white-space:nowrap}
+  .sec-block{scroll-margin-top:170px}
+  .row2,.row3{grid-template-columns:1fr}
+  .ev-cols{grid-template-columns:1fr}
+  .country-pick{grid-template-columns:1fr}
+}
+
+
+.demo-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e6;border:1px solid #f0d48a;color:#7a5b12;border-radius:6px;padding:9px 14px;font-size:13px;margin-bottom:14px}
+.demo-banner b{color:#5f470c}
+body.view-mode .entry-only{display:none !important}
+body.view-mode [data-goto="entry"],body.view-mode .hero-change{display:none !important}
+body.view-mode .navbar .nav-btn[data-page="entry"]{display:none}
+.stale{font-size:12px;margin-top:4px}
+.stale.ok{color:var(--muted)}
+.stale.warn{color:#b45309;font-weight:600}
+.stale.bad{color:var(--red);font-weight:700}
+.decision-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.decision-item{display:flex;gap:8px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;font-size:13px;width:100%}
+.decision-item:hover{border-color:#c3ccd9;background:#f8fafc}
+.decision-item .dtag{flex:none;font-size:11px;font-weight:700;border-radius:3px;padding:1px 6px;background:#fef3c7;color:#92400e}
+.decision-item .dtag.red{background:#fee2e2;color:#991b1b}
+.rec-actions{display:flex;gap:8px;margin-top:8px}
+.rpt table{table-layout:fixed}
+.rpt td,.rpt th{word-break:break-word}
+.rpt-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.rpt-photos img{width:120px;height:90px;object-fit:cover;border:1px solid #d8dee8;border-radius:4px}
+.stage-edit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ms-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f5;font-size:13px;flex-wrap:wrap}
+.ms-row .ms-name{flex:1;min-width:140px}
+.ms-done{color:var(--green);font-weight:700}
+.data-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){
+  .decision-list{grid-template-columns:1fr}
+  input,select,textarea{font-size:16px !important}
+  .btn,.nav-btn,.chip,.partner-tab,.mini-tool,.tab,.q-tool,.mode-card{min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center}
+  .nav-btn{display:inline-flex;align-items:center}
+}
+@media(max-width:760px){
+  #adminCountryTable th:nth-child(2),#adminCountryTable td:nth-child(2),
+  #adminCountryTable th:nth-child(4),#adminCountryTable td:nth-child(4),
+  #adminCountryTable th:nth-child(7),#adminCountryTable td:nth-child(7){display:none}
+}
 </style>
 </head>
 <body>
@@ -647,26 +725,28 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
 </div>
 
 <div class="content"><div class="wrap">
+  <div class="demo-banner" id="demoBanner"><span><b>演示公开版</b>：当前无登录权限控制，数据只存本机浏览器，敏感合作信息请勿录入。</span><span style="flex:1"></span><span id="viewModeNote" class="hint"></span><button class="btn btn-sm" id="btnViewMode" type="button">切换到查看模式</button></div>
 
   <div id="pageDashboard">
     <div class="entry-hero">
       <div class="eh-left">
         <div class="eh-kicker"></div>
         <h2>录入进展</h2>
-        <div class="eh-desc">录入分三步：填合作商信息，答判定题定合作模式，再按模式录精细化卡。合作商公开信息可检索百度百科、百度或 Google 后回填。语音、文字、照片都可以，不要求一次填完。录入后自动汇入汇报报告，汇报时直接导出。</div>
+        <div class="eh-desc">一国一页，合作商、模式判定、测算、风险四区任意顺序填，边填边自动保存。改档案不生成动态；点「发布为动态」后才进最新动态和汇报报告。</div>
       </div>
       <div class="eh-actions">
-        <button class="btn big-white" id="btnHeroGuide">开始录入</button>
-        <button class="btn big-ghost" id="btnHeroQuick">快速记录</button>
+        <button class="btn big-white entry-only" id="btnHeroGuide">开始录入</button>
+        <button class="btn big-ghost entry-only" id="btnHeroQuick">快速记录</button>
         <button class="btn big-ghost" data-report="all" style="border-color:var(--brand);color:var(--brand);font-weight:700">导出汇报</button>
       </div>
     </div>
 
     <div class="overview-top">
-      <div><h1>各国进展情况</h1><div class="muted">各国合作模式、阶段与四项完整度（档案·判定·测算·风险）汇总</div></div>
+      <div><h1>各国进展情况</h1><div class="muted">各国合作模式、阶段与完整度汇总（档案·判定·测算计均值，风险单列）</div></div>
       <button class="btn primary" data-report="all" style="padding:8px 20px;font-weight:700;white-space:nowrap;flex:none">导出汇报报告</button>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="card sec" id="decisionCard" style="margin-bottom:14px"><div class="sec-head"><h2>待决策与待补齐</h2><span class="hint">关口缺失、判定红旗、未发布变更汇总，点一条直达对应分区</span></div><div class="decision-list" id="decisionList"></div></div>
     <div class="country-grid" id="countryGrid"></div>
 
     <div class="lower">
@@ -687,7 +767,7 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
         <div class="card sec"><div class="sec-head"><h2><span class="sec-ico judge" aria-hidden="true">◎</span>领导判断与关键投入</h2><span class="more" data-goto="feed">更多 &gt;</span></div><div id="feed3"></div></div>
       </div>
     </div>
-    <div class="foot">当前为演示数据，合作商均为示例，不含真实合作信息。录入分合作商建档、模式判定、按模式录卡三步。公开信息检索后人工回填，本页不自动抓取。数据暂存本机浏览器。</div>
+    <div class="foot">当前为演示数据，合作商均为示例，不含真实合作信息。录入按合作商、模式判定、测算、风险四区分区填写，自动保存为草稿，发布后才生成动态。公开信息检索后人工回填，本页不自动抓取。数据暂存本机浏览器。</div>
   </div>
 
   <div id="pageCountry" style="display:none">
@@ -698,7 +778,7 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
     <div class="owner-strip" id="cOwner"></div>
     <div class="focus-strip" id="cFocus"></div>
     <div class="card sec cov-panel">
-      <div class="sec-head"><h2>项目完整度（四项）</h2><span class="hint" id="cCovSummary"></span></div>
+      <div class="sec-head"><h2>项目完整度</h2><span class="hint" id="cCovSummary"></span></div>
       <div id="cCovGrid"></div>
     </div>
     <div class="detail-top">
@@ -720,17 +800,16 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
 
   <div id="pageEntry" style="display:none">
     <div class="page-head">
-      <div><button class="back" data-goto="dashboard">← 返回进展总览</button><h1>录入进展</h1><div class="muted" id="entrySub">①合作商信息 ②合作模式 ③按模式录入。语音、文字、照片都可以，不要求一次填完</div></div>
+      <div><button class="back" data-goto="dashboard">← 返回进展总览</button><h1>录入进展</h1><div class="muted" id="entrySub">合作商、模式判定、测算、风险四区在同一页，任意顺序填。自动保存为草稿，发布后才生成动态</div></div>
     </div>
     <div class="tabs">
-      <button class="tab on" id="tabGuide">三步录入</button>
-      <button class="tab" id="tabQuick">快速记录</button>
+      <button class="tab on" id="tabGuide">分区录入</button>
+      <button class="tab entry-only" id="tabQuick">快速记录</button>
     </div>
 
     <div id="entryGuideMode">
-      <div class="step-nav" id="stepNav"></div>
+      <div class="entry-bar" id="entryBar"></div>
       <div id="stepHost"></div>
-      <div id="qaHost"></div>
     </div>
 
     <div id="entryQuickMode" style="display:none">
@@ -739,33 +818,40 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
           <div class="form">
             <div class="row3">
               <div class="field"><label>国家 * <span id="eCountryFlag"></span></label><select id="eCountry"></select><button type="button" class="add-country-link" id="btnAddCountryQuick">＋ 新增国家</button></div>
-              <div class="field"><label>记录日期 *</label><input type="date" id="eDate"></div>
+              <div class="field"><label>记录日期 *</label><input type="date" id="eDate"><div class="note">填事发日期，周报按事发日期归期</div></div>
               <div class="field"><label>事件类型 *</label><select id="eType">
                 <option>合作伙伴到访</option><option>我方出访</option><option>关键节点</option><option>随手记</option><option>每日动态（保留）</option>
               </select></div>
             </div>
             <div class="row2">
-              <div class="field"><label>记录人 *</label><input id="eAuthor" placeholder="默认带出该国当前录入责任人，可调整"></div>
-              <div class="field"><label>依据 / 来源 *</label><input id="eEvidence" placeholder="如：会议纪要、合同草案、现场照片、口头沟通"></div>
+              <div class="field"><label>关联合作商</label><select id="ePartner"></select></div>
+              <div class="field"><label>计入完整度</label><select id="eSection">
+                <option value="partner">合作商往来</option><option value="mode">模式判定</option>
+                <option value="calc">项目测算</option><option value="risk">风险核验</option><option value="none">不计入</option>
+              </select><div class="note">到访 / 出访默认计入合作商往来</div></div>
             </div>
-            <div class="field"><label>一句话标题 *</label><input id="eTitle" placeholder="如：当地合作方到访，确认筹备分工"></div>
-            <div class="field"><label>客观记录</label><textarea id="eFacts" placeholder="发生了什么：来访方 / 参与人 / 议题 / 形成的结论"></textarea></div>
-            <div class="field"><label>领导判断（选填，与客观记录分栏留存）</label><textarea id="eJudgment" placeholder="我的理解、风险判断、下一步必须投入的关键点"></textarea><div class="note">仅领导班子可见；不与客观事实混写</div></div>
+            <div class="row2">
+              <div class="field"><label>记录人 *</label><input id="eAuthor" placeholder="默认带出该国当前录入责任人，可调整" maxlength="30"></div>
+              <div class="field"><label>依据 / 来源 *</label><input id="eEvidence" placeholder="如：会议纪要、合同草案、现场照片、口头沟通" maxlength="200"></div>
+            </div>
+            <div class="field"><label>一句话标题 *</label><input id="eTitle" placeholder="如：当地合作方到访，确认筹备分工" maxlength="80"></div>
+            <div class="field"><label>客观记录</label><textarea id="eFacts" placeholder="发生了什么：来访方 / 参与人 / 议题 / 形成的结论" maxlength="2000"></textarea></div>
+            <div class="field"><label>领导判断（选填，与客观记录分栏留存）</label><textarea id="eJudgment" placeholder="我的理解、风险判断、下一步必须投入的关键点" maxlength="1000"></textarea><div class="note">仅领导班子可见；不与客观事实混写</div></div>
             <div class="voice-box">
-              <button class="voice-btn" id="btnVoice"><span class="mic"></span>按住说话</button>
-              <div class="voice-text"><b>语音录入（下一步在移动端启用）</b><br>按住说话，自动转写为「客观记录」，原音存档并关联本条记录，可回听。<br><span class="hint">电脑版只预留入口，不调用麦克风。</span></div>
+              <button class="voice-btn" id="btnVoice"><span class="mic"></span>语音录入（待接入）</button>
+              <div class="voice-text"><b>语音录入（待接入）</b><br>语音转写尚未实现，当前请用文字记录；正式版接入后支持按住说话转写、原音存档回听。<br><span class="hint">当前不调用麦克风。</span></div>
             </div>
             <div class="field"><label>现场照片（可多选）</label><label class="upload">点击选择照片<input type="file" id="ePhotos" accept="image/*" multiple></label><div class="previews" id="ePreviews"></div></div>
-            <div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn" data-goto="dashboard">取消</button><button class="btn red" id="btnSaveEntry">保存并生成历程</button></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="hint" id="quickDraftStatus">填写内容自动保存为草稿，发布前不进动态和汇报</span><span style="display:flex;gap:10px"><button class="btn" data-goto="dashboard">取消</button><button class="btn red" id="btnSaveEntry">发布动态</button></span></div>
           </div>
         </div>
         <div>
-          <div class="card sec preview-card" style="margin-bottom:14px"><div class="sec-head"><h2>录入预览</h2><span class="hint">保存后进入国家时间轴与动态流</span></div><div id="entryPreview"></div></div>
+          <div class="card sec preview-card" style="margin-bottom:14px"><div class="sec-head"><h2>发布预览</h2><span class="hint">发布后进入国家时间轴与动态流</span></div><div id="entryPreview"></div></div>
           <div class="card sec"><div class="sec-head"><h2>录入规则</h2></div>
             <div class="rule"><span class="n">1</span><span>每条记录自动带<b>记录人 + 时间 + 依据</b>，供领导班子回看决策依据。</span></div>
             <div class="rule"><span class="n">2</span><span>客观记录与领导判断<b>分栏存储</b>，避免日后把当时判断误读为既定事实。</span></div>
             <div class="rule"><span class="n">3</span><span>新国家探索期由领导本人录入；找到国家负责人后在管理页交接。</span></div>
-            <div class="rule"><span class="n">4</span><span>移动端（iPhone）语音转写与原音存档在下一步接入，字段已预留。</span></div>
+            <div class="rule"><span class="n">4</span><span>移动端（iPhone）语音转写与原音存档尚未接入，当前用文字记录。</span></div>
           </div>
         </div>
       </div>
@@ -774,7 +860,7 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
 
   <div id="pageReport" style="display:none">
     <div class="page-head">
-      <div><button class="back" data-goto="dashboard">← 返回进展总览</button><h1>导出汇报报告</h1><div class="muted">报告按已录入数据自动组装，共四部分。先选范围与周期，下方预览与导出内容一致。</div></div>
+      <div><button class="back" data-goto="dashboard">← 返回进展总览</button><h1>导出汇报报告</h1><div class="muted">报告只汇总已发布的动态，共四部分。默认本周。先选范围与周期，下方预览与导出内容一致。</div></div>
     </div>
     <div class="card sec" style="margin-bottom:14px">
       <div class="report-controls">
@@ -790,30 +876,39 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
           <div class="hint" id="rptPeriodHint" style="margin-top:7px"></div>
         </div>
         <div class="rc-group"><label for="rptReporter">汇报人（选填）</label>
-          <input id="rptReporter" placeholder="如：海外事业部 / 姓名，不填则报告不显示汇报人">
+          <input id="rptReporter" placeholder="如：海外事业部 / 姓名，不填则报告不显示汇报人" maxlength="60">
         </div>
       </div>
       <div class="report-actions">
-        <button class="btn primary" id="btnRptPrint">打印 / 存 PDF</button>
+        <button class="btn primary" id="btnRptPrint">打印版式（存 PDF）</button>
         <button class="btn" id="btnRptWord">下载 Word</button>
         <button class="btn" id="btnRptCopy">复制汇报文本</button>
         <span class="hint">复制文本可直接粘贴到企业微信；Word 可打开继续编辑</span>
       </div>
     </div>
     <div id="rptPreview"></div>
-    <div class="foot">报告只汇总已录入内容。周期内无新增记录的国家如实标注，不补写进展。当前为演示数据，示例内容保留「示例」标注。</div>
+    <div class="foot">报告只汇总已发布的动态，未发布草稿不进报告。周期内无新增的国家如实标注，不补写进展。当前为演示数据，示例内容保留「示例」标注。</div>
   </div>
 
   <div id="pageAdmin" style="display:none">
     <div class="page-head">
       <div><button class="back" data-goto="dashboard">← 返回进展总览</button><h1>管理设置</h1><div class="muted">录入责任人交接与权限设置</div></div>
     </div>
-    <div class="card sec" style="margin-bottom:16px">
-      <div class="sec-head"><h2>国家与录入责任人交接</h2><span class="hint">探索中＝领导本人录入；已交接＝国家负责人录入</span></div>
-      <table><thead><tr><th>国家</th><th>合作模式</th><th>统一档位</th><th>四项完整度</th><th>当前录入责任人</th><th>状态</th><th>交接记录</th><th>操作</th></tr></thead><tbody id="adminCountries"></tbody></table>
+    <div class="card sec" style="margin-bottom:16px"><div class="sec-head"><h2>数据备份与迁移</h2><span class="hint">数据只存本机浏览器；换设备、换链接前先导出数据包，再到新设备导入</span></div>
+      <div class="data-actions">
+        <button class="btn primary" id="btnExportData" type="button">导出数据包（JSON）</button>
+        <button class="btn" id="btnImportData" type="button">导入数据包</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        <span class="hint" id="storageUsage"></span>
+      </div>
+      <p class="hint" style="margin-top:10px">导入会覆盖当前全部数据；导入前系统会自动备份当前数据（下载一份备份文件并在本机留存），确认后才替换。照片包含在数据包内。</p>
     </div>
     <div class="card sec" style="margin-bottom:16px">
-      <div class="sec-head"><h2>角色权限</h2><span class="hint">独立网页系统，不依赖企业微信工作台</span></div>
+      <div class="sec-head"><h2>国家与录入责任人交接</h2><span class="hint">探索中＝领导本人录入；已交接＝国家负责人录入</span></div>
+      <table id="adminCountryTable"><thead><tr><th>国家</th><th>合作模式</th><th>统一档位</th><th>完整度（档案·判定·测算·风险单列）</th><th>当前录入责任人</th><th>状态</th><th>交接记录</th><th>操作</th></tr></thead><tbody id="adminCountries"></tbody></table>
+    </div>
+    <div class="card sec" style="margin-bottom:16px">
+      <div class="sec-head"><h2>角色权限（规划说明，尚未生效）</h2><span class="hint">当前无登录权限控制，下表为正式版规划；演示版请用查看模式防误改</span></div>
       <table><thead><tr><th>权限项</th><th>领导（开拓录入）</th><th>领导班子（查看）</th><th>管理员</th></tr></thead><tbody id="permTable"></tbody></table>
     </div>
     <div class="card sec">
@@ -824,14 +919,62 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
 
 </div></div>
 
-<div id="printArea"><div class="print-toolbar"><span class="pt-txt">打印版式预览。打印窗口会自动弹出，可选打印机或「另存为 PDF」。未弹出时用浏览器菜单「打印」，或按 Ctrl+P（Mac 为 ⌘P）。</span><button type="button" id="btnPrintAgain" class="pt-main">打印 / 存 PDF</button><button type="button" id="btnPrintBack">返回系统</button></div><div id="printSheet"></div></div>
+<div id="printArea"><div class="print-toolbar"><span class="pt-txt">打印版式预览。用浏览器菜单「打印」或按 Ctrl+P（Mac 为 ⌘P），可选打印机或「另存为 PDF」。</span><button type="button" id="btnPrintBack" class="pt-main">返回系统</button></div><div id="printSheet"></div></div>
+
+
+<div class="mask" id="confirmMask"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3 id="confirmTitle">请确认</h3><button class="x" data-close="confirmMask">×</button></div>
+  <div class="modal-body"><p id="confirmBody" style="font-size:14px;line-height:1.7"></p></div>
+  <div class="modal-foot"><button class="btn" data-close="confirmMask">取消</button><button class="btn primary" id="confirmOk">确认</button></div>
+</div></div>
+
+<div class="mask" id="editRecMask"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3>编辑动态</h3><button class="x" data-close="editRecMask">×</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <div class="field full"><label>标题 <span class="req">*</span></label><input id="erTitle" maxlength="80"></div>
+      <div class="field"><label>日期（事发日期）</label><input type="date" id="erDate"></div>
+      <div class="field"><label>类型</label><input id="erType" maxlength="30"></div>
+      <div class="field full"><label>客观记录</label><textarea id="erFacts" maxlength="2000"></textarea></div>
+      <div class="field full"><label>领导判断</label><textarea id="erJudgment" maxlength="1000"></textarea></div>
+      <div class="field"><label>依据</label><input id="erEvidence" maxlength="200"></div>
+      <div class="field"><label>记录人</label><input id="erAuthor" maxlength="30"></div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn" data-close="editRecMask">取消</button><button class="btn primary" id="erSave">保存修改</button></div>
+</div></div>
+
+<div class="mask" id="renameMask"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3>国家改名</h3><button class="x" data-close="renameMask">×</button></div>
+  <div class="modal-body"><div class="field"><label>国家名称 <span class="req">*</span></label><input id="rnName" maxlength="30"></div></div>
+  <div class="modal-foot"><button class="btn" data-close="renameMask">取消</button><button class="btn primary" id="rnSave">保存</button></div>
+</div></div>
+
+<div class="mask" id="stageMask"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3>推进阶段</h3><button class="x" data-close="stageMask">×</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <div class="field"><label>新阶段</label><select id="stSelect"></select></div>
+      <div class="field"><label>记录人</label><input id="stAuthor" maxlength="30"></div>
+      <div class="field full"><label>推进说明（客观记录）</label><textarea id="stNote" maxlength="1000" placeholder="例：已与合作方确认意向，约定下周签框架协议"></textarea></div>
+    </div>
+    <p class="hint">保存后自动落一条「关键节点」动态。</p>
+  </div>
+  <div class="modal-foot"><button class="btn" data-close="stageMask">取消</button><button class="btn primary" id="stSave">保存并落动态</button></div>
+</div></div>
+
+<div class="mask" id="saveFailMask"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3>本机保存失败</h3><button class="x" data-close="saveFailMask">×</button></div>
+  <div class="modal-body"><p style="font-size:14px;line-height:1.7">浏览器本机存储已满（多为照片过多），刚才的修改<b>没有存下来</b>。请先导出数据包备份，再删除部分照片或旧记录后重试。</p></div>
+  <div class="modal-foot"><button class="btn" data-close="saveFailMask">稍后处理</button><button class="btn primary" id="saveFailExport">导出数据包备份</button></div>
+</div></div>
 
 <div class="mask" id="voiceMask">
   <div class="modal">
-    <div class="modal-head"><h3>语音回答（移动端下一步）</h3><button class="x" data-close="voiceMask">×</button></div>
+    <div class="modal-head"><h3>语音回答（待接入）</h3><button class="x" data-close="voiceMask">×</button></div>
     <div class="modal-body">
-      <div class="rule"><span class="n">1</span><span><b>按住说话</b>：移动端 iPhone 长按按钮录音，松手结束，最长 60 秒；电脑版本轮仅预留入口。</span></div>
-      <div class="rule"><span class="n">2</span><span><b>自动转写</b>：语音转文字后填入当前提示问题的回答，转写结果需人工确认再保存。</span></div>
+      <div class="rule"><span class="n">1</span><span><b>语音转写尚未实现</b>：当前请用文字填写回答；正式版接入后支持 iPhone 按住说话转写。</span></div>
+      <div class="rule"><span class="n">2</span><span><b>接入后</b>：语音转文字填入当前提示问题的回答，转写结果需人工确认再保存。</span></div>
       <div class="rule"><span class="n">3</span><span><b>原音存档</b>：音频与所在维度、提示问题绑定存储，可回听复核；保留记录人、时间与依据。</span></div>
       <div class="rule"><span class="n">4</span><span><b>数据字段已预留</b>：records.voice = {status, transcript, audioRef, duration}，接后端时无需改表结构。</span></div>
     </div>
@@ -862,7 +1005,7 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
         <div class="field"><label>交接日期 *</label><input type="date" id="tDate"></div>
       </div>
       <div class="field"><label>交接备忘</label><textarea id="tNote" placeholder="记录交接范围、待办事项与历史资料确认情况"></textarea></div>
-      <div class="note">演示操作：保存后该国状态由「探索中」变为「已交接」，并写入交接记录。</div>
+      <div class="note">保存后该国状态由「探索中」变为「已交接」，交接说明会落一条动态，可在动态汇总里查看。</div>
     </div>
     <div class="modal-foot"><button class="btn" data-close="transferMask">取消</button><button class="btn primary" id="btnSaveTransfer">确认交接</button></div>
   </div>
@@ -875,11 +1018,30 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
       <div class="field"><label>国家 *</label>
         <div class="nc-flag-row"><span id="ncFlag" aria-hidden="true"></span><select id="ncSelect" style="flex:1"></select></div>
         <div class="note">列表含东南亚、非洲、中东的常见开拓目标。不在列表的在下方手动填写。</div></div>
-      <div class="field"><label>手动填写国家名称（列表里没有时）</label><input id="ncName" placeholder="如：孟加拉国"></div>
+      <div class="field"><label>手动填写国家名称（列表里没有时）</label><input id="ncName" placeholder="如：孟加拉国" maxlength="30"></div>
       <div class="field"><label>合作模式</label><input id="ncMode" placeholder="如：初步接触，模式待定"></div>
       <div class="note">新增后为「探索中 · 接触」阶段，录入责任人是领导本人。找到国家负责人后，在管理设置里交接。</div>
     </div>
     <div class="modal-foot"><button class="btn" data-close="newCountryMask">取消</button><button class="btn primary" id="btnSaveCountry">新增并开始录入</button></div>
+  </div>
+</div>
+
+<div class="mask" id="publishMask">
+  <div class="modal">
+    <div class="modal-head"><h3>发布为动态</h3><button class="x" data-close="publishMask">×</button></div>
+    <div class="modal-body">
+      <div class="publish-note" id="pubChangeNote"></div>
+      <div class="change-list" id="pubChangeList" style="display:none"></div>
+      <div class="field"><label>标题 *</label><input id="pubTitle" placeholder="如：菲律宾合作商档案更新，物业与出资已确认" maxlength="80"></div>
+      <div class="field"><label>客观记录</label><textarea id="pubFacts" placeholder="发生了什么、确认了什么。档案变更明细会自动附在动态里，不用逐项重写" maxlength="2000"></textarea></div>
+      <div class="field"><label>领导判断（选填，与客观记录分栏）</label><textarea id="pubJudgment" placeholder="我的判断、风险、下一步要盯的点" maxlength="1000"></textarea></div>
+      <div class="row2">
+        <div class="field"><label>依据 / 来源</label><input id="pubEvidence" placeholder="如：会议纪要、现场核查、合同草案" maxlength="200"></div>
+        <div class="field"><label>记录人</label><input id="pubAuthor" maxlength="30"></div>
+      </div>
+      <div class="note">发布后这条动态进入总览最新动态、国家时间轴和汇报报告。之后再改档案，只记新的待发布变更，不会多出重复动态。</div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close="publishMask">先不发布</button><button class="btn red" id="btnDoPublish">发布动态</button></div>
   </div>
 </div>
 
@@ -897,7 +1059,7 @@ body.printing #printArea{display:block;background:#fff;min-height:100vh}
 var KEY = "mk_overseas_portal_v4";
 var HEROKEY = "mk_overseas_hero_v4";
 var STAGES = ["接触","意向","签约","筹备","开业/交付"];
-var TYPES = ["合作商建档","模式判定","合作伙伴到访","我方出访","关键节点","维度考察","随手记","每日动态（保留）"];
+var TYPES = ["进展发布","合作伙伴到访","我方出访","关键节点","合作商建档","模式判定","维度考察","责任人交接","随手记","每日动态（保留）"];
 
 var DIMENSIONS = [
   {id:"d1",no:"①",name:"市场需求",stages:[0,1],questions:[
@@ -1242,18 +1404,98 @@ function allCards(){ var a=[],seen={}; Object.keys(MODE_CARDS).forEach(function(
 function findCard(id){ return allCards().filter(function(c){return c.id===id;})[0] || dim(id); }
 function cardsForMode(mode){ return MODE_CARDS[mode]||[]; }
 
-function blankPartner(){ var p={}; partnerKeys().concat(PUB_FIELDS.map(function(f){return f[0];})).concat(["pJudgment"]).forEach(function(k){p[k]="";}); p.pubVerify="未核验"; p.pConsistency="未核验"; return p; }
+function blankPartner(){ var p={}; partnerKeys().concat(PUB_FIELDS.map(function(f){return f[0];})).concat(["pJudgment"]).forEach(function(k){p[k]="";}); return p; }
+function newPartnerObj(isDemo){
+  var p=blankPartner();
+  p.id="pt"+Date.now().toString(36)+Math.floor(Math.random()*999);
+  p.isDemo=!!isDemo; p.coopMode="undecided"; p.modeAnswers={}; p.cardAnswers={};
+  p.suggestedMode=""; p.modeReason=""; p.cardJudgments={}; p.cardPhotos={};
+  p.pendingChanges=[]; p.publishDraft={}; p.demoFields=[]; p.demoJudge=[]; p.demoCards=[];
+  p.publishedSnapshot=null;
+  return p;
+}
+function partnerName(p){ return (p&&(p.pNameCn||p.pNameEn))||"未命名合作商"; }
+function activePartner(c){
+  normalizeCountry(c);
+  return c.partners.filter(function(x){return x.id===c.activePartnerId;})[0]||c.partners[0];
+}
+function syncActive(c){
+  var p=c.partners.filter(function(x){return x.id===c.activePartnerId;})[0]||c.partners[0];
+  c.activePartnerId=p.id; c.partner=p; c.coopMode=p.coopMode; c.modeAnswers=p.modeAnswers;
+  c.cardAnswers=p.cardAnswers; c.suggestedMode=p.suggestedMode; c.modeReason=p.modeReason;
+  if(typeof syncModeText==="function") syncModeText(c);
+  return p;
+}
+function partnerSummary(p){
+  if(!p) return null;
+  return {id:p.id,name:partnerName(p),isDemo:!!p.isDemo,type:p.pType||"",regPlace:p.pRegPlace||"",
+    mainBiz:p.pMainBiz||"",land:p.pLand||"",propArea:p.pPropArea||"",fund:p.pFund||"",
+    intent:p.pIntentMode||"",verify:p.pubVerify||"未核验",mode:p.coopMode||"undecided"};
+}
+function summaryText(sm){
+  if(!sm) return "合作商档案尚未发布";
+  var bits=[sm.name+(sm.isDemo?"（示例）":"")];
+  if(sm.type) bits.push(sm.type);
+  if(sm.regPlace) bits.push("注册地 "+sm.regPlace);
+  if(sm.mainBiz) bits.push(sm.mainBiz);
+  if(sm.land) bits.push("物业："+sm.land+(sm.propArea?(" "+sm.propArea+"㎡"):""));
+  if(sm.fund) bits.push("出资："+sm.fund);
+  if(sm.intent) bits.push("倾向："+sm.intent);
+  bits.push("模式："+modeName(sm.mode));
+  bits.push("公开信息："+sm.verify);
+  return bits.join("；");
+}
 function normalizeCountry(c){
-  if(!c.partner) c.partner = blankPartner();
-  if(!c.coopMode) c.coopMode = "undecided";
-  if(!c.modeAnswers) c.modeAnswers = {};
-  if(!c.cardAnswers) c.cardAnswers = {};
-  if(c.suggestedMode===undefined) c.suggestedMode = "";
-  if(c.modeReason===undefined) c.modeReason = "";
+  if(!c.partners || !c.partners.length){
+    var old=c.partner||{};
+    var p=newPartnerObj(false);
+    Object.keys(old).forEach(function(k){ p[k]=old[k]; });
+    if(c.coopMode) p.coopMode=c.coopMode;
+    if(c.modeAnswers) p.modeAnswers=c.modeAnswers;
+    if(c.cardAnswers) p.cardAnswers=c.cardAnswers;
+    if(c.suggestedMode) p.suggestedMode=c.suggestedMode;
+    if(c.modeReason) p.modeReason=c.modeReason;
+    var nm=(p.pNameCn||"")+(p.pNameEn||"");
+    if(nm.indexOf("示例")>=0||nm.indexOf("Demo")>=0) p.isDemo=true;
+    if(p.isDemo){
+      p.demoFields=partnerKeys().concat(PUB_FIELDS.map(function(f){return f[0];})).concat(["pJudgment"])
+        .filter(function(k){return p[k]&&String(p[k]).trim();});
+      p.demoJudge=Object.keys(p.modeAnswers||{});
+      p.demoCards=[];
+      Object.keys(p.cardAnswers||{}).forEach(function(cid){
+        Object.keys(p.cardAnswers[cid]||{}).forEach(function(i){
+          if(String(p.cardAnswers[cid][i]||"").trim()) p.demoCards.push(cid+":"+i);
+        });
+      });
+      if(!p.publishedSnapshot) p.publishedSnapshot=partnerSummary(p);
+    }
+    c.partners=[p]; c.activePartnerId=p.id;
+  }
+  c.partners.forEach(function(p){
+    var base=blankPartner();
+    Object.keys(base).forEach(function(k){ if(p[k]===undefined) p[k]=base[k]; });
+    if(!p.id) p.id="pt"+Math.random().toString(36).slice(2,9);
+    if(!p.coopMode) p.coopMode="undecided";
+    if(!p.modeAnswers) p.modeAnswers={};
+    if(!p.cardAnswers) p.cardAnswers={};
+    if(p.suggestedMode===undefined) p.suggestedMode="";
+    if(p.modeReason===undefined) p.modeReason="";
+    if(!p.cardJudgments) p.cardJudgments={};
+    if(!p.cardPhotos) p.cardPhotos={};
+    if(!p.pendingChanges) p.pendingChanges=[];
+    if(!p.publishDraft) p.publishDraft={};
+    if(!p.demoFields) p.demoFields=[];
+    if(!p.demoJudge) p.demoJudge=[];
+    if(!p.demoCards) p.demoCards=[];
+    if(p.pubVerify==="未核验") p.pubVerify="";
+    if(p.pConsistency==="未核验") p.pConsistency="";
+  });
+  if(!c.activePartnerId) c.activePartnerId=c.partners[0].id;
+  syncActive(c);
   return c;
 }
 function seedPartnerDemo(c){
-  var p = blankPartner();
+  var p = blankPartner(); p.isDemo=true;
   if(c.id==="ph"){
     c.coopMode="self_small"; c.mode="自营 · 约3000㎡小店：当地伙伴出资，我方输出运营团队";
     Object.assign(p,{pType:"企业",pNameCn:"（示例）当地合作方",pNameEn:"(Demo) Local Partner",pRegPlace:"菲律宾",pMainBiz:"地产与零售（示例）",pContact:"（示例）对接人 · 副总裁",pLand:"有物业",pPropArea:"3000",pFund:"愿意出资",pExperience:"有零售无家居",pIntentMode:"自营小店",pubVerify:"未核验"});
@@ -1271,70 +1513,183 @@ function seedPartnerDemo(c){
     c.modeAnswers={qLand:"合作方出地或物业",qFund:"双方按比例出资",qTeam:"双方共管分担",qOperate:"我方主导招商与定价",qShare:"固定管理费 + 经营提成"};
     c.suggestedMode="self_mall";
   }
-  c.partner=p;
+  c.partner=p; c.partners=null;
+  normalizeCountry(c);
 }
 function normalizeDB(){
+  DB.schemaVersion=2;
+  /* 导入/存储数据净化：ID 只允许安全字符（防属性注入），照片只允许 data:image */
+  (function(){
+    var idOk=function(v){ return /^[A-Za-z0-9_-]{1,64}$/.test(String(v||"")); };
+    var gen=function(pre){ return pre+Date.now().toString(36)+Math.floor(Math.random()*99999); };
+    var cmap={}, pmap={};
+    (DB.countries||[]).forEach(function(c){
+      if(!idOk(c.id)){ var nid=gen("c"); cmap[c.id]=nid; c.id=nid; }
+      if(c.photo&&!safeImgSrc(c.photo)) c.photo=null;
+      (c.partners||[]).forEach(function(pp){
+        if(!idOk(pp.id)){ var np=gen("pt"); pmap[pp.id]=np; pp.id=np; }
+        if(pp.cardPhotos) Object.keys(pp.cardPhotos).forEach(function(cid){
+          var byQ=pp.cardPhotos[cid]||{};
+          Object.keys(byQ).forEach(function(qi){
+            byQ[qi]=(byQ[qi]||[]).filter(function(x){return !!safeImgSrc(x);});
+          });
+        });
+      });
+      if(c.activePartnerId&&pmap[c.activePartnerId]) c.activePartnerId=pmap[c.activePartnerId];
+    });
+    (DB.records||[]).forEach(function(r){
+      if(!idOk(r.id)) r.id=gen("r");
+      if(cmap[r.countryId]) r.countryId=cmap[r.countryId];
+      if(r.partnerId&&pmap[r.partnerId]) r.partnerId=pmap[r.partnerId];
+      r.photos=(r.photos||[]).filter(function(x){return !!safeImgSrc(x);});
+    });
+    (DB.handovers||[]).forEach(function(h){
+      if(!idOk(h.id)) h.id=gen("h");
+      if(cmap[h.countryId]) h.countryId=cmap[h.countryId];
+    });
+  })();
   DB.countries.forEach(function(c){
-    var fresh = !c.partner;
-    normalizeCountry(c);
-    if(fresh && (c.id==="ph"||c.id==="id"||c.id==="ma")) seedPartnerDemo(c);
+    var fresh = !c.partner && !c.partners;
+    /* 示例只在首次初始化注入；用户清空示例后 demoCleared 落盘，迁移不得回填复活 */
+    if(fresh && DB._freshSeed && !c.demoCleared && (c.id==="ph"||c.id==="id"||c.id==="ma")) seedPartnerDemo(c);
+    else normalizeCountry(c);
+    if(c.isSeed===undefined) c.isSeed=(c.id==="ph"||c.id==="id"||c.id==="ma");
   });
-  /* 一次性口径迁移：印尼由「模式未定待判定」改为「加盟·国家合伙人」，保留已填合作商/判定/卡片内容 */
+  /* 一次性口径迁移：印尼改为加盟·国家合伙人 */
   if(!DB._idFranchiseCountryV1){
     DB._idFranchiseCountryV1=1;
     var idc=DB.countries.filter(function(c){return c.id==="id";})[0];
     if(idc){
-      idc.coopMode="franchise_country";
+      var p=activePartner(idc);
+      p.coopMode="franchise_country";
       idc.mode="加盟 · 国家合伙人（国家级授权、多店拓展，咨询/服务费结构待逐项落字）";
-      if(idc.partner && (!idc.partner.pIntentMode || idc.partner.pIntentMode==="未表态" || idc.partner.pIntentMode==="加盟")) idc.partner.pIntentMode="加盟·国家合伙人";
-      if(!idc.modeReason) idc.modeReason="领导确认：印尼按加盟·国家合伙人方式推进；独家范围年限、开店数量与节奏、再授权边界、咨询/服务费结构待在加盟条款卡逐项落字。";
+      if(!p.pIntentMode||p.pIntentMode==="未表态"||p.pIntentMode==="加盟") p.pIntentMode="加盟·国家合伙人";
+      if(!p.modeReason) p.modeReason="领导确认：印尼按加盟·国家合伙人方式推进；独家范围年限、开店数量与节奏、再授权边界、咨询/服务费结构待在加盟条款卡逐项落字。";
       var msMap={"明确三方角色与咨询费模式":"明确国家合伙人加盟角色与咨询/服务费结构","签署咨询服务协议":"签署国家合伙人加盟（国家级授权）协议","交付品牌与运营咨询方案":"首店样板与多店拓展方案交付","首期咨询成果验收":"首店开业与开店承诺验收"};
       (idc.milestones||[]).forEach(function(m){ if(msMap[m.label]) m.label=msMap[m.label]; });
+      syncActive(idc);
     }
-    Store.save(DB);
+  }
+  /* 记录迁移：已发布标记、示例标记、排序时间戳、计入分区 */
+  (DB.records||[]).forEach(function(r){
+    if(r.published===undefined) r.published=true;
+    if(r.isDemo===undefined) r.isDemo=(r.date==="示例日期"||String(r.title||"").indexOf("示例")>=0||/^g_|^s\d/.test(String(r.id||"")));
+    if(!r.section) r.section=(r.type==="合作伙伴到访"||r.type==="我方出访")?"partner":(r.type==="模式判定"?"mode":(r.type==="合作商建档"?"partner":"none"));
+    if(r.ts===undefined){
+      var t=Date.parse(String(r.createdAt||"").replace(" ","T"));
+      if(isNaN(t)) t=Date.parse(String(r.date||""));
+      r.ts=isNaN(t)?0:t;
+    }
+  });
+  DB.countries.forEach(function(c){
+    c.everPublished=(DB.records||[]).some(function(r){return r.countryId===c.id&&r.published&&!r.isDemo;});
+    /* 旧版已发布过建档动态的合作商，报告摘要以当前档案为准，避免迁移后摘要消失 */
+    c.partners.forEach(function(p){
+      if(!p.publishedSnapshot && !p.isDemo && (DB.records||[]).some(function(r){
+        return r.countryId===c.id&&r.published&&!r.isDemo&&(r.type==="合作商建档"||r.type==="进展发布");
+      })) p.publishedSnapshot=partnerSummary(p);
+    });
+  });
+  if(!DB.quickDraft) DB.quickDraft={};
+  if(DB._freshSeed){ DB.demoSeeded=1; delete DB._freshSeed; }
+  DB.countries.forEach(function(c){ syncModeText(c); });
+}
+/* 国家模式描述跟随当前合作商，避免切到未定模式合作商仍显示旧模式文案 */
+function syncModeText(c){
+  var p=c.partners.filter(function(x){return x.id===c.activePartnerId;})[0]||c.partners[0];
+  if(!p) return;
+  if(!p.coopMode||p.coopMode==="undecided"){
+    if(c.mode&&c.mode.indexOf("合作模式待定")!==0) c._modeTextBackup=c.mode;
+    c.mode="合作模式待定（当前合作商尚未选定模式）";
+  }else if(p.isDemo){
+    if(c._modeTextBackup) c.mode=c._modeTextBackup;
+    /* 示例合作商保留种子模式描述，不覆盖 */
+  }else{
+    c.mode=modeName(p.coopMode)+(p.publishedSnapshot?("："+partnerName(p)):"");
   }
 }
 
-function cardAnswered(c,card){
-  var a=(c.cardAnswers&&c.cardAnswers[card.id])||{}; var n=0;
-  card.questions.forEach(function(q,i){ if(a[i]&&String(a[i]).trim()) n++; });
+function cardAnswered(c,card,p){
+  p=p||activePartner(c);
+  var a=(p.cardAnswers&&p.cardAnswers[card.id])||{}; var n=0;
+  card.questions.forEach(function(q,i){
+    if(a[i]&&String(a[i]).trim() && p.demoCards.indexOf(card.id+":"+i)<0) n++;
+  });
   return n;
 }
-function completeness(c){
-  normalizeCountry(c);
-  var keys=partnerKeys();
-  var pf=keys.filter(function(k){ return c.partner[k]&&String(c.partner[k]).trim() && ["待核实","未核验","待确认","未表态"].indexOf(c.partner[k])<0; }).length;
-  var partner=Math.round(pf/keys.length*100);
-  var mq=JUDGE_QUESTIONS.filter(function(q){ return c.modeAnswers[q[0]]; }).length;
-  var mode=Math.round((mq+(c.coopMode&&c.coopMode!=="undecided"?1:0))/(JUDGE_QUESTIONS.length+1)*100);
-  var cards=cardsForMode(c.coopMode);
-  var calcCards=cards.filter(function(x){return x.cat==="calc";});
+var PLACEHOLDER_VALS=["待核实","未核验","待确认","未表态"];
+function filledVal(v){ return !!(v&&String(v).trim()&&PLACEHOLDER_VALS.indexOf(String(v).trim())<0); }
+var PARTNER_REQUIRED=[
+  ["name","合作商名称"],["pType","主体类型"],["pRegPlace","注册地"],["pMainBiz","主营业务"],
+  ["pContact","对接人"],["pLand","是否有地/物业"],["pFund","是否愿意出资"],
+  ["pExperience","本地经验"],["pIntentMode","对方倾向模式"],["visit","合作往来记录"]
+];
+function partnerRequiredState(c,p){
+  var hasVisit=(DB.records||[]).some(function(r){
+    return r.countryId===c.id&&r.published&&!r.isDemo&&isVisit(r.type)&&(!r.partnerId||r.partnerId===p.id);
+  });
+  return PARTNER_REQUIRED.map(function(req){
+    var k=req[0], ok=false;
+    if(k==="name") ok=(filledVal(p.pNameCn)&&p.demoFields.indexOf("pNameCn")<0)||(filledVal(p.pNameEn)&&p.demoFields.indexOf("pNameEn")<0);
+    else if(k==="visit") ok=hasVisit;
+    else ok=filledVal(p[k])&&p.demoFields.indexOf(k)<0;
+    return {key:k,label:req[1],ok:ok};
+  });
+}
+function quickCount(c,p,section){
+  return (DB.records||[]).filter(function(r){
+    return r.countryId===c.id&&r.published&&!r.isDemo&&r.section===section&&(!r.partnerId||r.partnerId===p.id)&&r.type!=="进展发布";
+  }).length;
+}
+function completeness(c,p){
+  p=p||activePartner(c);
+  var req=partnerRequiredState(c,p);
+  var pf=req.filter(function(x){return x.ok;}).length;
+  var partner=Math.round(pf/req.length*100);
+  var core=["qLand","qFund","qTeam","qShare"];
+  var coreDone=core.filter(function(k){return p.modeAnswers[k]&&p.demoJudge.indexOf(k)<0;}).length;
+  var mq=JUDGE_QUESTIONS.filter(function(q){return p.modeAnswers[q[0]]&&p.demoJudge.indexOf(q[0])<0;}).length;
+  var modeSet=(p.coopMode&&p.coopMode!=="undecided");
+  var mode=Math.round(((modeSet?1:0)+coreDone/ core.length)/2*100);
+  var cards=cardsForMode(p.coopMode);
+  var calcCards=cards.filter(function(x){return x.cat==="calc"||x.cat==="ops"||x.cat==="gate";});
   var calc=0,calcNote="选定模式后出测算卡";
   if(calcCards.length){
-    var tot=0,ans=0; calcCards.forEach(function(x){tot+=x.questions.length;ans+=cardAnswered(c,x);});
-    calc=Math.round(ans/tot*100); calcNote="已答 "+ans+"/"+tot+" 项测算问题";
+    var units=0;
+    calcCards.forEach(function(x){ units+=Math.min(cardAnswered(c,x,p),3)/3; });
+    units=Math.min(calcCards.length,units+quickCount(c,p,"calc")*0.5);
+    calc=Math.round(units/calcCards.length*100);
+    calcNote="每卡答满 3 项关键问题计满，已完成 "+units.toFixed(1)+"/"+calcCards.length+" 卡";
   }
   var riskCards=cards.filter(function(x){return x.cat==="risk";});
   if(!riskCards.length) riskCards=[GENERIC_CARDS[5]];
-  var rtot=1,rans=(c.partner.pubVerify&&c.partner.pubVerify!=="未核验")?1:0;
-  riskCards.forEach(function(x){rtot+=x.questions.length;rans+=cardAnswered(c,x);});
-  var risk=Math.round(rans/rtot*100);
+  var runits=(filledVal(p.pubVerify)&&p.demoFields.indexOf("pubVerify")<0)?0.5:0;
+  riskCards.forEach(function(x){ runits+=Math.min(cardAnswered(c,x,p),3)/3; });
+  runits=Math.min(riskCards.length+0.5,runits+quickCount(c,p,"risk")*0.5);
+  var risk=Math.round(runits/(riskCards.length+0.5)*100);
+  var riskDone=risk>0;
   return [
-    {key:"partner",name:"合作商档案",pct:partner,sub:"已填 "+pf+"/"+keys.length+" 项主体与资源信息",step:1},
-    {key:"mode",name:"模式判定",pct:mode,sub:"判定题 "+mq+"/"+JUDGE_QUESTIONS.length+" · 当前："+modeName(c.coopMode),step:2},
-    {key:"calc",name:"项目测算",pct:calc,sub:calcNote,step:3},
-    {key:"risk",name:"风险核验",pct:risk,sub:"含公开信息核验状态："+(c.partner.pubVerify||"未核验"),step:3}
+    {key:"partner",name:"合作商档案",pct:partner,sub:"必填 "+pf+"/"+req.length+" 项"+(p.isDemo?"（示例不计）":""),section:"partner"},
+    {key:"mode",name:"模式判定",pct:mode,sub:(modeSet?("当前："+modeName(p.coopMode)):"模式未定")+" · 核心判定题 "+coreDone+"/4（共答 "+mq+"/8）",section:"mode"},
+    {key:"calc",name:"项目测算",pct:calc,sub:calcNote,section:"calc"},
+    {key:"risk",name:"风险核验",pct:risk,sub:(riskDone?("公开信息："+(p.pubVerify||"未核验")):"未核验")+" · 单列，不计入均值",section:"risk",separate:true}
   ];
 }
-function compAvg(c){ var a=completeness(c); return Math.round(a.reduce(function(s,x){return s+x.pct;},0)/a.length); }
+function compAvg(c,p){
+  var a=completeness(c,p).filter(function(x){return !x.separate;});
+  return Math.round(a.reduce(function(s,x){return s+x.pct;},0)/a.length);
+}
 function compMiniHtml(c){
-  return '<div class="comp-mini">'+completeness(c).map(function(x){
-    return '<div class="cm"><div class="row"><span>'+x.name+'</span><b>'+x.pct+'%</b></div><div class="comp-bar"><i style="width:'+x.pct+'%"></i></div></div>';
+  var p=activePartner(c);
+  return '<div class="comp-mini">'+completeness(c,p).map(function(x){
+    var note=x.separate?'（单列）':((x.key==="partner"&&p.isDemo)?'（示例不计）':'');
+    return '<div class="cm"><div class="row"><span>'+x.name+note+'</span><b>'+x.pct+'%</b></div><div class="comp-bar"><i style="width:'+x.pct+'%"></i></div></div>';
   }).join("")+'</div>';
 }
 
-function judgeMode(c){
-  var a=c.modeAnswers||{}, p=c.partner||{};
+function judgeMode(c,p){
+  p=p||activePartner(c);
+  var a=p.modeAnswers||{};
   var reasons=[], warnings=[];
   var self=0, fran=0;
   if(a.qLand==="合作方出地或物业"){ self+=2; reasons.push("合作方出地/物业，符合自营开店的前提（有地）。"); }
@@ -1351,7 +1706,7 @@ function judgeMode(c){
   if(p.pIntentMode==="加盟·国家合伙人"){ fran+=2; reasons.push("对方倾向加盟·国家合伙人（国家级授权、多店拓展），按国家合伙人层核资质与条款。"); }
   if(p.pIntentMode==="加盟·单店加盟"){ fran+=2; reasons.push("对方倾向加盟·单店加盟，按单店层核资质与条款，无再授权权。"); }
   var area=parseFloat(String(p.pPropArea||"").replace(/[^0-9.]/g,""))||0;
-  var answered=JUDGE_QUESTIONS.filter(function(q){return a[q[0]];}).length;
+  var answered=JUDGE_QUESTIONS.filter(function(q){return a[q[0]]&&p.demoJudge.indexOf(q[0])<0;}).length;
   var suggested="undecided";
   if(answered>=3){
     if(self>=fran) suggested = area>=8000 ? "self_mall" : "self_small";
@@ -1440,21 +1795,55 @@ function seedRecords(){
      author:"领导本人",createdAt:"示例时间",evidence:"示例：出访纪要",photos:[],voice:null}
   ];
 }
+function serializeDB(d){
+  var copy=JSON.parse(JSON.stringify(d));
+  copy.schemaVersion=2;
+  delete copy._freshSeed;
+  (copy.countries||[]).forEach(function(c){
+    delete c.partner; delete c.modeAnswers; delete c.cardAnswers;
+    delete c.suggestedMode; delete c.modeReason;
+  });
+  return copy;
+}
+function storageUsageText(){
+  try{
+    var raw=localStorage.getItem(KEY)||"";
+    var kb=Math.round(raw.length*2/1024);
+    return "本机数据约 "+kb+" KB（浏览器上限约 5 MB，照片占大头）";
+  }catch(e){ return ""; }
+}
 var Store = {
   load: function(){
     try{
       var raw = localStorage.getItem(KEY);
       if(raw){ var d=JSON.parse(raw); if(d && d.countries && d.records) return d; }
     }catch(e){}
-    return {countries:seedCountries(),records:seedRecords(),handovers:[]};
+    return {schemaVersion:2,_freshSeed:1,countries:seedCountries(),records:seedRecords(),handovers:[]};
   },
-  save: function(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){ showMsg("本机存储空间不足，请减少照片数量"); } }
+  save: function(d){
+    try{
+      var copy=serializeDB(d);
+      localStorage.setItem(KEY,JSON.stringify(copy));
+      return true;
+    }catch(e){
+      /* 保存失败必须显式报错并给抢救路径，不许静默丢数据 */
+      var el=document.getElementById("autosaveStatus");
+      if(el){ el.textContent="保存失败：本机存储已满"; el.classList.remove("saving"); }
+      var m=document.getElementById("saveFailMask");
+      if(m&&!m.classList.contains("open")) m.classList.add("open");
+      return false;
+    }
+  }
 };
 var DB = Store.load();
 normalizeDB();
-var UI = {page:"dashboard",countryId:"ph",guideDim:"d1",entryStep:1,entryMode:"guide",filterCountry:"all",filterType:"全部",filterDim:"all",heroIdx:0,heroPhoto:null,pendingPhotos:[],answers:{},qPhotos:{},photoTarget:null,transferId:null};
+var UI = {viewMode:!!DB.viewMode,page:"dashboard",countryId:"ph",guideDim:"d1",entryStep:1,entryMode:"guide",entrySection:"partner",judgeOpen:false,highlightId:null,lastSavedAt:"",deleteArm:"",filterCountry:"all",filterType:"全部",filterDim:"all",heroIdx:0,heroPhoto:null,pendingPhotos:[],answers:{},qPhotos:{},photoTarget:null,transferId:null};
 try{ UI.heroPhoto = localStorage.getItem(HEROKEY); }catch(e){}
 
+function safeImgSrc(v){
+  v=String(v||"");
+  return /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";
+}
 function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function getCountry(id){ return DB.countries.filter(function(c){return c.id===id;})[0] || DB.countries[0]; }
 var FLAG_CODES={ph:"ph",id:"id",ma:"ma"};
@@ -1530,12 +1919,147 @@ function flagImg(c,cls){ var code=flagCode(c); var src=code?FLAG_DATA[code]:""; 
 
 function cname(id){ return getCountry(id).name; }
 function isVisit(t){ return t==="合作伙伴到访"||t==="我方出访"; }
-function sortedRecords(){ return DB.records.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }); }
-function coveredDims(cid){ var m={}; DB.records.forEach(function(r){ if(r.countryId===cid && r.dimension && dim(r.dimension)) m[r.dimension]=(m[r.dimension]||0)+1; }); return m; }
+function recordTs(r){
+  if(r.ts) return r.ts;
+  var t=Date.parse(String(r.createdAt||"").replace(" ","T"));
+  if(isNaN(t)) t=Date.parse(String(r.date||""));
+  return isNaN(t)?0:t;
+}
+function sortedRecords(){
+  /* 真倒序：日期倒序 → 时间戳倒序 → 插入顺序倒序（同毫秒发布也最新在前） */
+  return DB.records.map(function(r,i){return {r:r,i:i};})
+    .filter(function(x){return x.r.published!==false;})
+    .sort(function(a,b){
+      var da=/^\d{4}-\d{2}-\d{2}/.test(String(a.r.date||""))?a.r.date:"";
+      var db=/^\d{4}-\d{2}-\d{2}/.test(String(b.r.date||""))?b.r.date:"";
+      if(da!==db) return db.localeCompare(da);
+      var dt=recordTs(b.r)-recordTs(a.r);
+      if(dt) return dt;
+      return b.i-a.i;
+    }).map(function(x){return x.r;});
+}
+function coveredDims(cid){ var m={}; DB.records.forEach(function(r){ if(r.countryId===cid && r.published!==false && r.dimension && dim(r.dimension)) m[r.dimension]=(m[r.dimension]||0)+1; }); return m; }
 function dateNow(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function timeNow(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
 
+/* ===== 自动保存与待发布变更：改档案只记变更，发布才生成动态 ===== */
+var _saveTimer=null;
+function autosave(immediate){
+  updatePendingChip();
+  var el=document.getElementById("autosaveStatus");
+  if(el){ el.textContent="正在保存…"; el.classList.add("saving"); }
+  var doSave=function(){
+    if(!Store.save(DB)) return;
+    UI.lastSavedAt=timeNow();
+    var e2=document.getElementById("autosaveStatus");
+    if(e2){ e2.textContent="已自动保存 "+UI.lastSavedAt; e2.classList.remove("saving"); }
+    var q=document.getElementById("quickDraftStatus");
+    if(q&&UI.entryMode==="quick") q.textContent="草稿已自动保存 "+UI.lastSavedAt+"，发布前不进动态和汇报";
+    updatePendingChip();
+  };
+  if(immediate){ clearTimeout(_saveTimer); doSave(); return; }
+  clearTimeout(_saveTimer); _saveTimer=setTimeout(doSave,300);
+}
+function updatePendingChip(){
+  var el=document.getElementById("pendingChip"); if(!el) return;
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var n=(p.pendingChanges||[]).length;
+  el.textContent=n?("待发布变更 "+n+" 项"):"无待发布变更";
+  el.classList.toggle("none",!n);
+  var chips=document.getElementById("compChips");
+  if(chips) chips.innerHTML=compChipsHtml(c,p);
+  bindCompChips();
+}
+function trackChange(p,key,label,oldVal,newVal,section){
+  oldVal=oldVal==null?"":String(oldVal); newVal=newVal==null?"":String(newVal);
+  if(oldVal===newVal) return;
+  var ex=null;
+  p.pendingChanges.forEach(function(ch){ if(ch.key===key) ex=ch; });
+  if(ex){
+    ex.to=newVal; ex.at=dateNow()+" "+timeNow();
+    if(ex.from===ex.to) p.pendingChanges=p.pendingChanges.filter(function(ch){return ch!==ex;});
+  }else{
+    p.pendingChanges.push({key:key,label:label,from:oldVal,to:newVal,section:section||"partner",at:dateNow()+" "+timeNow()});
+  }
+}
+function fieldLabel(key){
+  var found=key;
+  PARTNER_SECTIONS.forEach(function(sec){ sec.fields.forEach(function(f){ if(f[0]===key) found=f[1]; }); });
+  PUB_FIELDS.forEach(function(f){ if(f[0]===key) found=f[1]; });
+  if(key==="pJudgment") found="领导判断（合作商）";
+  return found;
+}
+function compChipsHtml(c,p){
+  return completeness(c,p).map(function(x){
+    return '<button type="button" class="comp-chip'+(x.separate?' risk':'')+'" data-compkey="'+x.key+'" title="点此定位未填项">'+x.name+' <b>'+x.pct+'%</b></button>';
+  }).join("");
+}
+function bindCompChips(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-compkey]"),function(b){
+    b.onclick=function(){ gotoMissing(b.getAttribute("data-compkey")); };
+  });
+}
+function gotoMissing(key){
+  if(UI.viewMode){ showMsg("查看模式下不开放录入，点顶部「切换到录入模式」恢复"); return; }
+  UI.entryMode="guide";
+  if(UI.page!=="entry"){ showPage("entry"); }
+  setTimeout(function(){
+    var c=getCountry(UI.countryId), p=activePartner(c);
+    var target=null;
+    if(key==="partner"){
+      var miss=partnerRequiredState(c,p).filter(function(x){return !x.ok;})[0];
+      if(miss&&miss.key==="name") target=document.querySelector('[data-pf="pNameCn"]');
+      else if(miss&&miss.key==="visit"){ showMsg("还没有合作往来记录，可用「快速记录」发布一条到访/出访"); target=document.getElementById("sec-partner"); }
+      else if(miss) target=document.querySelector('[data-pf="'+miss.key+'"]');
+    }else if(key==="mode"){
+      if(!p.coopMode||p.coopMode==="undecided") target=document.getElementById("sec-mode");
+      else{
+        UI.judgeOpen=true; renderGuide();
+        var core=["qLand","qFund","qTeam","qShare"].filter(function(k){return !p.modeAnswers[k]||p.demoJudge.indexOf(k)>=0;})[0];
+        target=core?document.querySelector('[data-mq="'+core+'"]'):document.getElementById("sec-mode");
+      }
+    }else if(key==="calc"||key==="risk"){
+      var cards=cardsForMode(p.coopMode).filter(function(x){
+        return key==="calc"?(x.cat==="calc"||x.cat==="ops"||x.cat==="gate"):x.cat==="risk";
+      });
+      if(key==="risk"&&!cards.length) cards=[GENERIC_CARDS[5]];
+      var card=cards.filter(function(x){return cardAnswered(c,x,p)<3;})[0]||cards[0];
+      if(key==="risk"&&!filledVal(p.pubVerify)) target=document.querySelector('[data-pf="pubVerify"]');
+      else if(card){
+        UI.guideDim=card.id; renderGuide();
+        var ans=p.cardAnswers[card.id]||{};
+        var idx=card.questions.map(function(q,i){return i;}).filter(function(i){
+          return !(ans[i]&&String(ans[i]).trim()&&p.demoCards.indexOf(card.id+":"+i)<0);
+        })[0];
+        target=document.querySelector('[data-qa="'+(idx==null?0:idx)+'"]')||document.getElementById("sec-"+key);
+      }else target=document.getElementById("sec-"+key);
+    }
+    if(!target) target=document.getElementById("sec-"+key);
+    if(target){
+      target.scrollIntoView({behavior:"smooth",block:"center"});
+      var wrap=target.closest?target.closest(".field,.q-item,.sec-block"):null;
+      if(wrap){ wrap.classList.add(wrap.classList.contains("sec-block")?"flash-block":"missing-flash");
+        setTimeout(function(){ wrap.classList.remove("missing-flash","flash-block"); },2600); }
+      if(target.focus&&/INPUT|SELECT|TEXTAREA/.test(target.tagName)) setTimeout(function(){target.focus();},450);
+    }
+  },60);
+}
+function viewRecord(recordId){
+  var r=DB.records.filter(function(x){return x.id===recordId;})[0];
+  if(!r) return;
+  UI.highlightId=recordId; UI.filterType="全部"; UI.filterDim="all";
+  openCountry(r.countryId);
+  var tries=0;
+  var scrollToRec=function(){
+    var el=document.querySelector('[data-record-id="'+recordId+'"]');
+    if(el){ el.scrollIntoView({behavior:"auto",block:"center"}); return; }
+    if(++tries<6) setTimeout(scrollToRec,120);
+  };
+  setTimeout(scrollToRec,60);
+}
+
 function showPage(name){
+  if(UI.viewMode&&name==="entry"){ showMsg("查看模式下不开放录入，点顶部「切换到录入模式」恢复"); name="dashboard"; }
   UI.page = name;
   var map = {dashboard:"pageDashboard",country:"pageCountry",feed:"pageFeed",entry:"pageEntry",report:"pageReport",admin:"pageAdmin"};
   Object.keys(map).forEach(function(k){ document.getElementById(map[k]).style.display = (k===name?"block":"none"); });
@@ -1564,10 +2088,107 @@ function heroSVG(){
   '<circle cx="450" cy="163" r="5"/><rect x="443" y="169" width="14" height="18" rx="4"/></g></svg>';
 }
 
+
+/* ===== 通用确认 / 撤销 / 校验 ===== */
+var _confirmFn=null;
+function askConfirm(title,body,okText,fn){
+  document.getElementById("confirmTitle").textContent=title;
+  document.getElementById("confirmBody").textContent=body;
+  document.getElementById("confirmOk").textContent=okText||"确认";
+  _confirmFn=fn;
+  document.getElementById("confirmMask").classList.add("open");
+}
+function showUndo(msg,undoFn){
+  var t=document.getElementById("toastAction");
+  document.getElementById("toastActionTxt").textContent=msg;
+  var btn=document.getElementById("toastActionBtn");
+  btn.textContent="撤销";
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h=setTimeout(function(){ t.classList.remove("show"); },10000);
+  btn.onclick=function(){ t.classList.remove("show"); if(undoFn) undoFn(); };
+}
+function validDateStr(v){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));
+  if(!m) return false;
+  var d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  return d.getFullYear()===Number(m[1])&&d.getMonth()===Number(m[2])-1&&d.getDate()===Number(m[3]);
+}
+function checkLen(el,max,label){
+  if(el&&el.value&&el.value.length>max){
+    showMsg(label+"太长（上限 "+max+" 字），请删减后再发布");
+    el.focus(); return false;
+  }
+  return true;
+}
+function truncText(t,max){
+  t=String(t||"");
+  return t.length>max ? t.slice(0,max)+"…（全文见系统）" : t;
+}
+function staleInfo(c){
+  var list=sortedRecords().filter(function(r){
+    return r.countryId===c.id&&!r.isDemo&&validDateStr(r.date);
+  });
+  if(!list.length) return {days:null,text:"暂无真实动态",cls:"warn"};
+  var last=list[0].date;
+  var days=Math.round((new Date(dateNow())-new Date(last))/86400000);
+  if(days<=0) return {days:0,text:"最近动态：今天",cls:"ok"};
+  var cls=days>30?"bad":(days>14?"warn":"ok");
+  return {days:days,text:"距最近动态 "+days+" 天"+(days>14?"（停滞提醒）":""),cls:cls};
+}
+function decisionItems(){
+  var out=[];
+  DB.countries.forEach(function(c){
+    var p=activePartner(c);
+    judgeMode(c,p).warnings.forEach(function(w){
+      out.push({cid:c.id,section:"mode",tag:"红旗",red:w.level==="red",text:c.name+"："+w.text});
+    });
+    if(!p.coopMode||p.coopMode==="undecided")
+      out.push({cid:c.id,section:"mode",tag:"待决策",text:c.name+"：合作模式尚未判定"});
+    cardsForMode(p.coopMode).forEach(function(card){
+      if(card.gate&&cardAnswered(c,card,p)===0)
+        out.push({cid:c.id,section:card.cat==="risk"?"risk":"calc",tag:"关口缺失",red:true,
+          text:c.name+"：关口卡「"+card.title+"」尚未录入"});
+    });
+    c.partners.forEach(function(pp){
+      var n=(pp.pendingChanges||[]).length;
+      if(n) out.push({cid:c.id,section:"partner",tag:"未发布",text:c.name+" · "+partnerName(pp)+"："+n+" 项变更未发布，不进汇报"});
+    });
+    var st=staleInfo(c);
+    if(st.days!==null&&st.days>30)
+      out.push({cid:c.id,section:"partner",tag:"停滞",red:true,text:c.name+"："+st.text+"，请补录或确认是否暂停"});
+  });
+  return out;
+}
+function renderDecisions(){
+  var host=document.getElementById("decisionList"); if(!host) return;
+  var items=decisionItems();
+  host.innerHTML=items.length?items.slice(0,12).map(function(x,i){
+    return '<button type="button" class="decision-item" data-decision="'+i+'"><span class="dtag'+(x.red?' red':'')+'">'+esc(x.tag)+'</span><span>'+esc(x.text)+'</span></button>';
+  }).join("")+(items.length>12?'<div class="hint">还有 '+(items.length-12)+' 项，见各国详情与导出报告「待决策与关口缺失」</div>':"")
+  :'<div class="hint">暂无待决策与关口缺失事项。</div>';
+  Array.prototype.forEach.call(host.querySelectorAll("[data-decision]"),function(b){
+    b.onclick=function(){
+      var x=items[Number(b.getAttribute("data-decision"))];
+      if(UI.viewMode){ openCountry(x.cid); return; }
+      UI.countryId=x.cid; gotoMissing(x.section);
+    };
+  });
+}
+function applyViewMode(){
+  document.body.classList.toggle("view-mode",!!UI.viewMode);
+  var btn=document.getElementById("btnViewMode");
+  if(btn) btn.textContent=UI.viewMode?"切换到录入模式":"切换到查看模式";
+  var note=document.getElementById("viewModeNote");
+  if(note) note.textContent=UI.viewMode?"当前为只读查看，录入入口已隐藏":"";
+  var chip=document.getElementById("roleChip");
+  if(chip) chip.textContent=UI.viewMode?"查看模式（只读）":"领导（开拓录入）";
+}
 function renderDashboard(){
   var rs = sortedRecords();
   var visits = rs.filter(function(r){return isVisit(r.type);}).length;
-  var compTotal = DB.countries.length?Math.round(DB.countries.reduce(function(n,c){ return n+compAvg(c); },0)/DB.countries.length):0;
+  var compCountries = DB.countries.filter(function(c){ return c.isSeed||c.everPublished; });
+  var compTotal = compCountries.length?Math.round(compCountries.reduce(function(n,c){ return n+compAvg(c); },0)/compCountries.length):0;
   var modeDone = DB.countries.filter(function(c){return c.coopMode&&c.coopMode!=="undecided";}).length;
   var exploring = DB.countries.filter(function(c){return c.ownerStatus==="exploring";}).length;
   var handed = DB.countries.length - exploring;
@@ -1578,7 +2199,7 @@ function renderDashboard(){
     ["累计历程",rs.length,"条","含维度考察"],
     ["伙伴往来",visits,"次","到访 + 出访"],
     ["模式已判定",modeDone+" / "+DB.countries.length,"个","自营 / 加盟·国家合伙人 / 加盟·单店"],
-    ["四项完整度",compTotal,"%","档案·判定·测算·风险均值"]
+    ["完整度均值",compTotal,"%","档案·判定·测算（风险单列）"+(compCountries.length<DB.countries.length?(" · "+(DB.countries.length-compCountries.length)+" 国未发布不计入"):"")]
   ];
   document.getElementById("kpis").innerHTML = kpis.map(function(k){
     return '<div class="card kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'<small>'+k[2]+'</small></div><div class="sub">'+k[3]+'</div></div>';
@@ -1593,15 +2214,16 @@ function renderDashboard(){
     var badge = c.ownerStatus==="exploring" ? '<span class="badge explore">探索中</span>' : '<span class="badge handed">已交接</span>';
     var p5 = STAGES.map(function(_,i){ return '<div class="p5 '+(i<=c.stage?'on':'')+'"></div>'; }).join("");
     return '<div class="card c-card mode-'+esc(c.coopMode||'undecided')+'" data-cid="'+c.id+'">'+
-      '<div class="c-photo">'+(c.photo?'<img src="'+c.photo+'" alt="现场照片">':heroSVG())+
+      '<div class="c-photo">'+(safeImgSrc(c.photo)?'<img src="'+esc(safeImgSrc(c.photo))+'" alt="现场照片">':heroSVG())+
         '<span class="c-photo-tag">现场照片位 · '+photos+' 张</span>'+
         '<span class="c-stage-tag">'+esc(c.stageLabel)+'</span></div>'+
       '<div class="c-body"><div class="c-title"><h3>'+flagImg(c)+esc(c.name)+'</h3>'+badge+'</div>'+
       '<div class="c-mode">'+esc(c.mode)+'</div>'+
       '<div class="c-owner"><span>录入责任人：<b>'+esc(c.owner)+'</b></span><span>'+(c.ownerStatus==="exploring"?"开拓期":"已交接")+'</span></div>'+
-      '<div class="cov-line"><span class="mode-tag mt-'+esc(c.coopMode||'undecided')+'">'+esc(modeName(c.coopMode))+'</span><span>四项完整度均值 <b>'+compAvg(c)+'%</b></span></div>'+compMiniHtml(c)+
+      '<div class="cov-line"><span class="mode-tag mt-'+esc(c.coopMode||'undecided')+'">'+esc(modeName(c.coopMode))+'</span><span>完整度均值 <b>'+compAvg(c)+'%</b>'+((!c.isSeed&&!c.everPublished)?'（未发布，不计全盘）':'')+'</span></div>'+compMiniHtml(c)+
       '<div class="progress5">'+p5+'</div>'+
       '<div class="c-latest">'+(last?('<span style="color:var(--blue);font-weight:600">['+esc(last.date)+']</span> '+esc(last.title)):'暂无记录')+'</div>'+
+      (function(){var st=staleInfo(c);return '<div class="stale '+st.cls+'">'+esc(st.text)+'</div>';})()+
     '</div></div>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-cid]"),function(el){
@@ -1609,7 +2231,7 @@ function renderDashboard(){
   });
 
   var c = DB.countries[UI.heroIdx];
-  document.getElementById("heroVisual").innerHTML = (UI.heroPhoto?'<img src="'+UI.heroPhoto+'" style="width:100%;height:100%;object-fit:cover">':heroSVG())+
+  document.getElementById("heroVisual").innerHTML = (safeImgSrc(UI.heroPhoto)?'<img src="'+esc(safeImgSrc(UI.heroPhoto))+'" style="width:100%;height:100%;object-fit:cover">':heroSVG())+
     '<div class="hero-badge">M 红星美凯龙 · 海外现场照片位</div><button class="hero-change" id="btnHeroChange">更换照片</button>';
   document.getElementById("btnHeroChange").onclick=function(){ document.getElementById("heroFile").click(); };
   document.getElementById("heroTitle").textContent = c.name+" · "+c.stageLabel+"（总览大图示例）";
@@ -1622,11 +2244,11 @@ function renderDashboard(){
   });
 
   var quick = [
-    ["三步录入","p:entry:guide","#d92b2b","录"],["菲律宾","c:ph","#1a73e8","菲"],["印尼","c:id","#0d9488","印"],
+    ["分区录入","p:entry:guide","#d92b2b","录"],["菲律宾","c:ph","#1a73e8","菲"],["印尼","c:id","#0d9488","印"],
     ["摩洛哥","c:ma","#d97706","摩"],["动态流","p:feed","#0891b2","流"],["导出汇报","p:report","#245bff","报"]
   ];
   document.getElementById("quick").innerHTML = quick.map(function(q){
-    return '<button class="q" data-q="'+q[1]+'"><span class="q-ico" style="background:'+q[2]+'">'+q[3]+'</span><span class="q-name">'+q[0]+'</span></button>';
+    return '<button class="q'+(q[1]==="p:entry:guide"?' entry-only':'')+'" data-q="'+q[1]+'"><span class="q-ico" style="background:'+q[2]+'">'+q[3]+'</span><span class="q-name">'+q[0]+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(b){
     b.onclick=function(){ var v=b.getAttribute("data-q");
@@ -1640,17 +2262,17 @@ function renderDashboard(){
   document.getElementById("feed3").innerHTML = rs.filter(function(r){return !!r.judgment;}).slice(0,4).map(function(r){return feedRow(r,"amber","判",true);}).join("")||'<div class="feed-empty">暂无判断记录</div>';
   bindFeedRows();
   bindGoto();
+  renderDecisions();
 }
 function feedRow(r,icoCls,ico,showCountry){
-  return '<div class="feed-item" data-rid="'+r.id+'"><div class="feed-t"><span class="feed-ico '+icoCls+'">'+ico+'</span><span>'+
+  return '<div class="feed-item'+(UI.highlightId===r.id?' highlight':'')+'" data-rid="'+r.id+'" data-record-id="'+r.id+'"><div class="feed-t"><span class="feed-ico '+icoCls+'">'+ico+'</span><span>'+
     (showCountry?'<span class="feed-city">['+esc(cname(r.countryId))+']</span>':'')+esc(r.title)+'</span></div>'+
     '<div class="feed-date">'+esc(r.date)+' · '+esc(r.type)+' · '+esc(r.author)+'</div></div>';
 }
 function bindFeedRows(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-rid]"),function(el){
     el.onclick=function(){
-      var r=DB.records.filter(function(x){return x.id===el.getAttribute("data-rid");})[0];
-      if(r) openCountry(r.countryId);
+      viewRecord(el.getAttribute("data-rid"));
     };
   });
 }
@@ -1669,31 +2291,65 @@ function renderCountry(){
     '<span>当前录入责任人：<b>'+esc(c.owner)+'</b></span>'+
     '<span class="badge '+(c.ownerStatus==="exploring"?'explore':'handed')+'">'+(c.ownerStatus==="exploring"?'探索中 · 领导本人亲自录入':'已交接 · 国家负责人录入')+'</span>'+
     '<span class="hint">'+(c.handoverDate?('交接日期：'+esc(c.handoverDate)):'尚未交接，找到国家负责人后在管理页完成交接')+'</span>'+
-    '<button class="btn sm" style="margin-left:auto" data-goto="admin">管理交接</button>';
+    '<button class="btn sm entry-only" style="margin-left:auto" data-goto="admin">管理交接</button>';
   var comp = completeness(c);
   var jdg = judgeMode(c);
+  var partnerList=c.partners.map(function(pp){
+    return esc(partnerName(pp))+(pp.isDemo?'（示例）':'')+(pp.id===c.activePartnerId?'（当前）':'');
+  }).join("、");
   document.getElementById("cFocus").innerHTML = '<b>合作模式：'+esc(modeName(c.coopMode))+'</b><span>'+(c.suggestedMode?('系统建议：'+esc(modeName(c.suggestedMode))):(c.coopMode&&c.coopMode!=="undecided"?('领导已确认模式 · 判定题 '+jdg.answered+'/'+JUDGE_QUESTIONS.length+' 待补齐'):'尚未完成模式判定'))+'</span>'+
-    (jdg.warnings.length?'<span style="color:var(--red);font-weight:700">'+esc(jdg.warnings[0].text)+'</span>':'<span class="hint">合作商：'+esc(c.partner.pNameCn||c.partner.pNameEn||"未建档")+'</span>')+
-    '<button class="btn sm" style="margin-left:auto" id="btnGoEntry3">三步录入</button>';
-  document.getElementById("btnGoEntry3").onclick=function(){ startGuide(c.id,null,1); };
-  document.getElementById("cCovSummary").textContent = "均值 "+compAvg(c)+"% · 点击任一项进入对应录入步骤";
+    (jdg.warnings.length?'<span style="color:var(--red);font-weight:700">'+esc(jdg.warnings[0].text)+'</span>':'<span class="hint">合作商：'+partnerList+'</span>')+
+    '<button class="btn sm entry-only" style="margin-left:auto" id="btnGoEntry3">分区录入</button>';
+  document.getElementById("btnGoEntry3").onclick=function(){ startGuide(c.id,null,"partner"); };
+  document.getElementById("cCovSummary").textContent = "均值 "+compAvg(c)+"%（档案·判定·测算，风险单列）· 点击任一项定位未填项";
   document.getElementById("cCovGrid").innerHTML = '<div class="comp4" style="grid-column:1/-1">'+comp.map(function(x){
-    return '<div class="comp-item" data-compstep="'+x.step+'"><div class="ct"><span>'+x.name+'</span><b>'+x.pct+'%</b></div>'+
+    return '<div class="comp-item" data-compkey2="'+x.key+'"><div class="ct"><span>'+x.name+'</span><b>'+x.pct+'%</b></div>'+
       '<div class="comp-bar"><i style="width:'+x.pct+'%"></i></div><div class="cs">'+esc(x.sub)+'</div></div>';
   }).join("")+'</div>';
-  Array.prototype.forEach.call(document.querySelectorAll("[data-compstep]"),function(el){
-    el.onclick=function(){ startGuide(UI.countryId,null,Number(el.getAttribute("data-compstep"))); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-compkey2]"),function(el){
+    el.onclick=function(){ gotoMissing(el.getAttribute("data-compkey2")); };
   });
   bindGoto();
   document.getElementById("cStageBar").innerHTML = STAGES.map(function(s,i){
     var cls=i<c.stage?"done":(i===c.stage?"now":"");
     return '<div class="stage-cell '+cls+'">'+(i<c.stage?'✓ ':'')+s+'</div>';
-  }).join("");
+  }).join("")+'<div class="stage-edit entry-only"><span class="hint">当前阶段：<b>'+esc(c.stageLabel||STAGES[c.stage])+'</b></span>'+
+    '<button type="button" class="btn sm" id="btnStageAdvance">推进阶段</button></div>';
+  var bsa=document.getElementById("btnStageAdvance");
+  if(bsa) bsa.onclick=function(){ openStageAdvance(c.id); };
   document.getElementById("cMsHint").textContent = "共 "+c.milestones.length+" 项 · 已完成 "+c.milestones.filter(function(x){return x.done;}).length+" 项";
-  document.getElementById("cMilestones").innerHTML = c.milestones.map(function(x){
-    return '<div class="ms-item '+(x.done?'done':'')+'"><span class="ms-check">'+(x.done?'✓':'')+'</span>'+
-      '<span class="ms-label">'+esc(x.label)+'</span><span class="ms-stage">映射：'+STAGES[x.stage]+'</span></div>';
+  document.getElementById("cMilestones").innerHTML = c.milestones.map(function(x,i){
+    return '<div class="ms-row"><button type="button" class="btn sm entry-only" data-ms-toggle="'+i+'">'+(x.done?'取消完成':'标记完成')+'</button>'+
+      '<span class="ms-name '+(x.done?'ms-done':'')+'">'+(x.done?'✓ ':'')+esc(x.label)+'</span>'+
+      '<span class="hint">映射：'+STAGES[x.stage]+'</span>'+
+      '<label class="hint entry-only">完成日期 <input type="date" data-ms-date="'+i+'" value="'+(validDateStr(x.date)?x.date:"")+'"></label>'+
+      (x.done&&x.date?'<span class="hint">'+esc(x.date)+'</span>':"")+'</div>';
   }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-toggle]"),function(b){
+    b.onclick=function(){
+      var i=Number(b.getAttribute("data-ms-toggle")), ms=c.milestones[i];
+      ms.done=!ms.done;
+      if(ms.done&&!ms.date) ms.date=dateNow();
+      if(ms.done){
+        var rec={id:"r"+Date.now(),countryId:c.id,partnerId:c.activePartnerId,date:ms.date||dateNow(),ts:Date.now(),
+          type:"关键节点",dimension:null,section:"none",
+          title:"里程碑完成："+ms.label,facts:"里程碑「"+ms.label+"」已标记完成（映射阶段："+STAGES[ms.stage]+"）。",
+          judgment:"",author:c.owner,createdAt:dateNow()+" "+timeNow(),
+          evidence:"国家详情 · 里程碑",photos:[],voice:null,published:true,isDemo:false};
+        DB.records.push(rec); c.everPublished=true;
+        autosave(true); renderCountry();
+        showSaved("里程碑已完成并落一条动态",c.id,rec.id);
+      }else{ autosave(true); renderCountry(); showMsg("已取消完成标记"); }
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-date]"),function(inp){
+    inp.onchange=function(){
+      var i=Number(inp.getAttribute("data-ms-date"));
+      if(inp.value&&!validDateStr(inp.value)){ showMsg("里程碑日期格式不对"); return; }
+      c.milestones[i].date=inp.value;
+      autosave(true); renderCountry();
+    };
+  });
   var types = ["全部"].concat(TYPES);
   document.getElementById("cFilters").innerHTML =
     '<span class="hint">类型</span>'+types.map(function(t){
@@ -1712,11 +2368,78 @@ function renderCountry(){
   });
   document.getElementById("cTimeline").innerHTML = list.length ? list.map(recordCard).join("") : '<div class="card empty">该筛选下暂无记录，可直接点上方缺失维度补录</div>';
   bindPhotos();
+  bindRecordActions();
+}
+function bindRecordActions(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rec-edit]"),function(b){
+    b.onclick=function(e){ e.stopPropagation(); openEditRecord(b.getAttribute("data-rec-edit")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rec-del]"),function(b){
+    b.onclick=function(e){ e.stopPropagation(); deleteRecord(b.getAttribute("data-rec-del")); };
+  });
+}
+function openEditRecord(id){
+  var r=DB.records.filter(function(x){return x.id===id;})[0]; if(!r) return;
+  UI.editRecId=id;
+  document.getElementById("erTitle").value=r.title||"";
+  document.getElementById("erDate").value=validDateStr(r.date)?r.date:"";
+  document.getElementById("erType").value=r.type||"";
+  document.getElementById("erFacts").value=r.facts||"";
+  document.getElementById("erJudgment").value=r.judgment||"";
+  document.getElementById("erEvidence").value=r.evidence||"";
+  document.getElementById("erAuthor").value=r.author||"";
+  document.getElementById("editRecMask").classList.add("open");
+}
+function saveEditRecord(){
+  var r=DB.records.filter(function(x){return x.id===UI.editRecId;})[0]; if(!r) return;
+  var title=document.getElementById("erTitle").value.trim();
+  var date=document.getElementById("erDate").value;
+  if(!title){ showMsg("请填写标题"); document.getElementById("erTitle").focus(); return; }
+  if(date&&!validDateStr(date)){ showMsg("日期格式不对，请用日期控件选择"); document.getElementById("erDate").focus(); return; }
+  if(!checkLen(document.getElementById("erTitle"),80,"标题")) return;
+  if(!checkLen(document.getElementById("erFacts"),2000,"客观记录")) return;
+  r.title=title;
+  if(date) r.date=date;
+  r.type=document.getElementById("erType").value.trim()||r.type;
+  r.facts=document.getElementById("erFacts").value.trim();
+  r.judgment=document.getElementById("erJudgment").value.trim();
+  r.evidence=document.getElementById("erEvidence").value.trim();
+  r.author=document.getElementById("erAuthor").value.trim()||r.author;
+  r.editedAt=dateNow()+" "+timeNow();
+  autosave(true);
+  document.getElementById("editRecMask").classList.remove("open");
+  if(UI.page==="country") renderCountry();
+  if(UI.page==="feed") renderFeed();
+  showSaved("动态已修改",r.countryId,r.id);
+}
+function deleteRecord(id){
+  var idx=-1;
+  DB.records.forEach(function(r,i){ if(r.id===id) idx=i; });
+  if(idx<0) return;
+  var r=DB.records[idx];
+  askConfirm("删除这条动态？","「"+r.title+"」（"+r.date+"）删除后不再出现在动态与汇报中。删除后可撤销一次。","确认删除",function(){
+    DB.records.splice(idx,1);
+    var c=getCountry(r.countryId);
+    c.everPublished=DB.records.some(function(x){return x.countryId===c.id&&x.published&&!x.isDemo;});
+    autosave(true);
+    if(UI.page==="country") renderCountry();
+    if(UI.page==="feed") renderFeed();
+    if(UI.page==="dashboard") renderDashboard();
+    showUndo("已删除「"+r.title+"」",function(){
+      DB.records.splice(Math.min(idx,DB.records.length),0,r);
+      c.everPublished=DB.records.some(function(x){return x.countryId===c.id&&x.published&&!x.isDemo;});
+      autosave(true);
+      if(UI.page==="country") renderCountry();
+      if(UI.page==="feed") renderFeed();
+      if(UI.page==="dashboard") renderDashboard();
+      showMsg("已撤销删除");
+    });
+  });
 }
 function recordCard(r){
-  var ps=(r.photos||[]).map(function(src){return '<img class="photo" src="'+src+'" data-src="'+src+'" alt="现场照片">';}).join("");
+  var ps=(r.photos||[]).filter(function(x){return !!safeImgSrc(x);}).map(function(src){return '<img class="photo" src="'+esc(safeImgSrc(src))+'" data-src="'+esc(safeImgSrc(src))+'" alt="现场照片">';}).join("");
   var d = r.dimension?findCard(r.dimension):null;
-  return '<div class="ev"><div class="card ev-card">'+
+  return '<div class="ev'+(UI.highlightId===r.id?' highlight':'')+'" data-record-id="'+r.id+'"><div class="card ev-card">'+
     '<div class="ev-top"><span class="ev-type '+(isVisit(r.type)?'visit':(d?'dim':''))+'">'+esc(r.type)+(d?(' · '+esc(d.title||(d.no+d.name))):'')+'</span>'+
     '<span class="hint">'+esc(r.date)+'</span></div>'+
     '<div class="ev-title">'+esc(r.title)+'</div>'+
@@ -1727,7 +2450,10 @@ function recordCard(r){
     '<div class="ev-meta"><span>记录人：<b>'+esc(r.author)+'</b></span><span>记录时间：<b>'+esc(r.createdAt)+'</b></span>'+
     '<span>依据：<b>'+esc(r.evidence)+'</b></span>'+
     (r.voice?'<span>语音：<b>已预留（'+esc(r.voice.status)+'）</b></span>':'')+'</div>'+
+    ((r.changeItems&&r.changeItems.length)?'<div class="ev-meta"><span>本次发布含档案变更 '+r.changeItems.length+' 项：<b>'+esc(r.changeItems.map(function(ch){return ch.label;}).join("、"))+'</b></span></div>':'')+
     (ps?'<div class="photos">'+ps+'</div>':'')+
+    '<div class="rec-actions entry-only"><button type="button" class="btn sm" data-rec-edit="'+r.id+'">编辑</button>'+
+    '<button type="button" class="btn sm" data-rec-del="'+r.id+'">删除</button></div>'+
   '</div></div>';
 }
 function bindPhotos(){
@@ -1736,6 +2462,37 @@ function bindPhotos(){
   });
 }
 
+
+function openStageAdvance(cid){
+  var c=getCountry(cid); UI.stageCountryId=cid;
+  var sel=document.getElementById("stSelect");
+  sel.innerHTML=STAGES.map(function(s,i){
+    return '<option value="'+i+'" '+(i===c.stage?'selected':'')+'>'+s+'</option>';
+  }).join("");
+  document.getElementById("stAuthor").value=c.owner;
+  document.getElementById("stNote").value="";
+  document.getElementById("stageMask").classList.add("open");
+}
+function saveStageAdvance(){
+  var c=getCountry(UI.stageCountryId);
+  var ns=Number(document.getElementById("stSelect").value);
+  var note=document.getElementById("stNote").value.trim();
+  var oldLabel=c.stageLabel||STAGES[c.stage];
+  if(ns===c.stage&&!note){ showMsg("阶段未变化；如需记录进展请填写推进说明"); return; }
+  c.stage=ns; c.stageLabel=STAGES[ns];
+  var rec={id:"r"+Date.now(),countryId:c.id,partnerId:c.activePartnerId,date:dateNow(),ts:Date.now(),
+    type:"关键节点",dimension:null,section:"none",
+    title:"阶段推进："+oldLabel+" → "+STAGES[ns],
+    facts:note||("国家阶段由「"+oldLabel+"」推进到「"+STAGES[ns]+"」。"),
+    judgment:"",author:document.getElementById("stAuthor").value.trim()||c.owner,
+    createdAt:dateNow()+" "+timeNow(),evidence:"国家详情 · 阶段推进",
+    photos:[],voice:null,published:true,isDemo:false};
+  DB.records.push(rec); c.everPublished=true;
+  autosave(true);
+  document.getElementById("stageMask").classList.remove("open");
+  renderCountry();
+  showSaved("阶段已推进并落一条动态",c.id,rec.id);
+}
 function renderFeed(){
   var cOpts = ['<option value="all">全部国家</option>'].concat(DB.countries.map(function(c){
     return '<option value="'+c.id+'" '+(UI.filterCountry===c.id?'selected':'')+'>'+esc(c.name)+'</option>';
@@ -1755,14 +2512,16 @@ function renderFeed(){
   });
   document.getElementById("feedList").innerHTML = list.length ? list.map(function(r){
     var d = r.dimension?findCard(r.dimension):null;
-    return '<div class="card row-ev" data-rid="'+r.id+'">'+
+    return '<div class="card row-ev'+(UI.highlightId===r.id?' highlight':'')+'" data-rid="'+r.id+'" data-record-id="'+r.id+'">'+
       '<span class="row-date">'+esc(r.date)+'</span>'+
       '<span class="row-ctry">'+esc(cname(r.countryId))+'</span>'+
       '<div><div class="row-title">'+esc(r.title)+'</div><div class="row-sub">'+(d?(esc(d.title||(d.no+d.name))+' · '):'')+'依据：'+esc(r.evidence)+' · 记录人：'+esc(r.author)+'</div></div>'+
-      '<span class="row-meta"><span class="ev-type '+(isVisit(r.type)?'visit':(d?'dim':''))+'">'+esc(r.type)+'</span></span>'+
+      '<span class="row-meta"><span class="ev-type '+(isVisit(r.type)?'visit':(d?'dim':''))+'">'+esc(r.type)+'</span>'+
+      '<span class="entry-only" style="display:inline-flex;gap:6px;margin-left:8px"><button type="button" class="btn sm" data-rec-edit="'+r.id+'">编辑</button><button type="button" class="btn sm" data-rec-del="'+r.id+'">删除</button></span></span>'+
     '</div>';
   }).join("") : '<div class="card empty">暂无符合条件的动态</div>';
   bindFeedRows();
+  bindRecordActions();
 }
 
 function renderEntry(){
@@ -1772,302 +2531,456 @@ function renderEntry(){
   document.getElementById("entryGuideMode").style.display = isGuide?"block":"none";
   document.getElementById("entryQuickMode").style.display = isGuide?"none":"block";
   document.getElementById("entrySub").textContent = isGuide
-    ? "①合作商信息 → ②合作模式判定 → ③按模式录精细化卡（语音 / 文字 / 照片），全部非必填"
-    : "快速记录到访、出访或关键节点；自动带出该国当前录入责任人";
+    ? "合作商、模式判定、测算、风险四区在同一页，任意顺序填。自动保存为草稿，点「发布为动态」才生成动态"
+    : "快速记录到访、出访或关键节点，发布即生成动态；填写中自动保存草稿";
   if(isGuide) renderGuide(); else renderQuickForm();
 }
-function startGuide(cid,cardId,step){
+function startGuide(cid,cardId,section){
   UI.entryMode="guide"; UI.countryId=cid;
-  UI.answers={}; UI.qPhotos={};
-  if(step) UI.entryStep=step;
-  else if(cardId) UI.entryStep=3;
-  else UI.entryStep=1;
-  if(cardId) UI.guideDim=cardId;
+  var map={1:"partner",2:"mode",3:"calc"};
+  UI.entrySection=map[section]||section||"partner";
+  if(cardId){ UI.guideDim=cardId; UI.entrySection="calc"; }
   showPage("entry");
+  setTimeout(function(){
+    var el=document.getElementById("sec-"+UI.entrySection);
+    if(el&&UI.entrySection!=="partner") el.scrollIntoView({behavior:"smooth",block:"start"});
+  },80);
 }
-function fieldHtml(f,val){
+function fieldHtml(f,val,p){
   var key=f[0],label=f[1],type=f[2],opts=f[3],ph=f[4]||"";
-  var span=(type==="textarea")?' class="field span3"':' class="field"';
+  var isDemo=p&&p.demoFields.indexOf(key)>=0&&val;
+  var span=(type==="textarea")?' class="field span3':' class="field';
+  if(isDemo) span+=' demo-field';
+  span+='"';
   var inner="";
   if(type==="select"){
     inner='<select data-pf="'+key+'"><option value="">请选择</option>'+opts.map(function(o){
       return '<option '+(val===o?'selected':'')+'>'+esc(o)+'</option>'; }).join("")+'</select>';
   }else if(type==="textarea"){
-    inner='<textarea data-pf="'+key+'" placeholder="'+esc(ph)+'">'+esc(val||"")+'</textarea>';
+    inner='<textarea data-pf="'+key+'" maxlength="2000" placeholder="'+esc(ph)+'">'+esc(val||"")+'</textarea>';
   }else{
-    inner='<input data-pf="'+key+'" type="'+(type==="date"?"date":"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph)+'">';
+    inner='<input data-pf="'+key+'" maxlength="200" type="'+(type==="date"?"date":"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph)+'">';
   }
-  return '<div'+span+'><label>'+esc(label)+'</label>'+inner+'</div>';
+  var reqStar=["pType","pRegPlace","pMainBiz","pContact","pLand","pFund","pExperience","pIntentMode"].indexOf(key)>=0?" *":((key==="pNameCn"||key==="pNameEn")?" *（二选一）":"");
+  return '<div'+span+'><label>'+esc(label)+reqStar+(isDemo?'<span class="demo-mark">示例，改后按真实填写计</span>':'')+'</label>'+inner+'</div>';
 }
-function collectPartner(c){
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pf]"),function(el){
-    c.partner[el.getAttribute("data-pf")]=el.value.trim();
-  });
+function cleanPartnerName(p,key){
+  if(!p||p.demoFields.indexOf(key)>=0) return "";
+  return String(p[key]||"").replace(/（示例）|\(Demo\)/g,"").trim();
 }
 function partnerSearch(kind){
-  var c=getCountry(UI.countryId); collectPartner(c);
-  var name=(c.partner.pNameCn&&c.partner.pNameCn.indexOf("示例")<0)?c.partner.pNameCn:(c.partner.pNameEn||c.partner.pNameCn||"");
-  name=name.replace(/（示例）|\(Demo\)/g,"").trim();
-  if(!name){ showMsg("先填写合作商中文名或英文名，再检索"); return; }
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var cn=cleanPartnerName(p,"pNameCn"), en=cleanPartnerName(p,"pNameEn");
+  /* 百度百科用中文名；百度、Google 优先英文/当地注册名，境外主体才搜得到 */
+  var name=(kind==="baike")?(cn||en):(en||cn);
+  if(!name){ showMsg("先填写合作商真实名称（示例名称不检索），再点检索"); return; }
   var q=encodeURIComponent(name+" "+c.name);
   var url = kind==="baike" ? "https://baike.baidu.com/search?word="+q
     : kind==="baidu" ? "https://www.baidu.com/s?wd="+q
     : "https://www.google.com/search?q="+q;
   window.open(url,"_blank","noopener");
 }
-function renderGuide(){
-  var c=getCountry(UI.countryId); normalizeCountry(c);
-  if(!UI.entryStep) UI.entryStep=1;
-  var comp=completeness(c);
-  var steps=[
-    [1,"合作商信息","先建档：主体、资源、可信度、意图",comp[0].pct],
-    [2,"合作模式","答判定题，系统给建议，领导可改选",comp[1].pct],
-    [3,"按模式录入","自营 / 加盟精细化卡 + 通用底座",Math.round((comp[2].pct+comp[3].pct)/2)]
-  ];
-  document.getElementById("stepNav").innerHTML=steps.map(function(s){
-    return '<button class="step-tab '+(UI.entryStep===s[0]?'on':'')+'" data-step="'+s[0]+'"><span class="sn">'+s[0]+'</span><span><span class="st">'+s[1]+' · '+s[3]+'%</span><br><span class="ss">'+s[2]+'</span></span></button>';
-  }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-step]"),function(b){
-    b.onclick=function(){ gotoStep(Number(b.getAttribute("data-step"))); };
-  });
-  document.getElementById("qaHost").innerHTML="";
-  if(UI.entryStep===1) renderStepPartner(c);
-  else if(UI.entryStep===2) renderStepMode(c);
-  else renderStepCards(c);
+function sectionHead(no,title,tip,comp){
+  return '<div class="sec-head"><h2><span class="sec-no">'+no+'</span>'+title+'</h2>'+
+    '<span class="hint">'+tip+(comp?(' · 完整度 <b>'+comp.pct+'%</b>'):'')+'</span></div>';
 }
-function gotoStep(n){
-  var c=getCountry(UI.countryId); normalizeCountry(c);
-  if(UI.entryStep===1) collectPartner(c);
-  if(UI.entryStep===2) collectMode(c);
-  Store.save(DB);
-  UI.entryStep=n; renderGuide();
-  window.scrollTo(0,0);
-}
-function renderStepPartner(c){
-  var pick=DB.countries.map(function(x){
-    normalizeCountry(x);
-    return '<button class="pick '+(x.id===c.id?'on':'')+'" data-pick="'+x.id+'">'+
-      '<div class="n">'+flagImg(x)+esc(x.name)+' <span class="badge '+(x.ownerStatus==="exploring"?'explore':'handed')+'">'+(x.ownerStatus==="exploring"?'探索中':'已交接')+'</span></div>'+
-      '<div class="m">'+esc(x.mode)+'</div>'+
-      '<div class="c">'+esc(x.stageLabel)+' · 四项完整度均值 '+compAvg(x)+'% · 录入人：'+esc(x.owner)+'</div></button>';
-  }).join("")+'<button class="pick add-country" id="btnAddCountry"><span class="plus">＋</span><span class="t">新增国家</span><span class="s">新开拓的国家先建档，再录入</span></button>';
-  var secs=PARTNER_SECTIONS.map(function(s){
-    return '<div class="partner-sec"><h3>'+esc(s.title)+'</h3><div class="pgrid">'+
-      s.fields.map(function(f){ return fieldHtml(f,c.partner[f[0]]); }).join("")+'</div></div>';
+function partnerSectionHtml(c,p,comp){
+  var tabs=c.partners.map(function(pp){
+    var pend=(pp.pendingChanges||[]).length;
+    return '<button type="button" class="partner-tab'+(pp.id===p.id?' on':'')+'" data-partner-tab="'+pp.id+'">'+
+      esc(partnerName(pp))+(pp.isDemo?'<span class="demo-tag">示例</span>':'')+
+      '<span class="pt-sub">'+esc(modeName(pp.coopMode))+(pend?(' · 待发布 '+pend+' 项'):'')+'</span></button>';
+  }).join("")+
+    '<button type="button" class="btn" id="btnAddPartner">＋ 新增合作商</button>'+
+    (p.isDemo?'<button type="button" class="btn" id="btnClearDemo">清空示例合作商</button>':'')+
+    (c.partners.length>1?'<button type="button" class="btn" id="btnDeletePartner">'+(UI.deleteArm===p.id?'确认删除这个合作商？':'删除当前合作商')+'</button>':'');
+  var secs=PARTNER_SECTIONS.map(function(sec){
+    return '<div class="partner-sec"><h3>'+esc(sec.title)+'</h3><div class="pgrid">'+
+      sec.fields.map(function(f){ return fieldHtml(f,p[f[0]],p); }).join("")+'</div></div>';
   }).join("");
-  document.getElementById("stepHost").innerHTML=
-    '<div class="card sec" style="margin-bottom:14px"><div class="step-head"><span class="step-num">1</span><span class="step-title">选国家并填写合作商信息</span><span class="step-tip">先建档再选模式；有地、愿出资才谈自营，无团队慎谈加盟</span></div>'+
-    '<div class="country-pick">'+pick+'</div></div>'+
-    '<div class="card sec" style="margin-bottom:14px">'+secs+
+  return '<div class="card sec sec-block" id="sec-partner">'+
+    sectionHead(1,"合作商","必填项带 *，其余慢慢补。改动自动保存为草稿",comp)+
+    '<div class="partner-tabs">'+tabs+'</div>'+secs+
     '<div class="partner-sec"><h3>公开信息检索与回填</h3>'+
-    '<div class="hint">本页不自动抓取搜索结果。填好合作商名称后点下方按钮，在新窗口打开百度百科、百度或 Google 检索，人工确认后把来源链接、摘要与核验状态回填到这里。</div>'+
-    '<div class="search-row"><button class="btn" data-search="baike">百度百科检索</button><button class="btn" data-search="baidu">百度搜索</button><button class="btn" data-search="google">Google 搜索</button><span class="hint">检索词：合作商名称 + '+esc(c.name)+'，新窗口打开</span></div>'+
-    '<div class="pgrid">'+PUB_FIELDS.map(function(f){ return fieldHtml(f,c.partner[f[0]]); }).join("")+'</div>'+
-    '<div class="pgrid" style="margin-top:12px"><div class="field span3"><label>领导判断（与公开信息分栏留存）</label><textarea data-pf="pJudgment" placeholder="对合作方实力、诚意与风险的判断，不要与公开事实混写">'+esc(c.partner.pJudgment||"")+'</textarea></div></div>'+
-    '</div>'+
-    '<div class="save-line"><span class="hint">保存后归入「'+esc(c.name)+'」合作商档案，四项完整度同步更新</span>'+
-    '<span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnSavePartner">保存合作商档案</button><button class="btn red" id="btnPartnerNext">保存并选合作模式 →</button></span></div></div>';
-  document.getElementById("btnAddCountry").onclick=openNewCountry;
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){
-    b.onclick=function(){ collectPartner(c); Store.save(DB); UI.countryId=b.getAttribute("data-pick"); UI.answers={}; UI.qPhotos={}; renderGuide(); };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-search]"),function(b){
-    b.onclick=function(){ partnerSearch(b.getAttribute("data-search")); };
-  });
-  document.getElementById("btnSavePartner").onclick=function(){ savePartner(c,false); };
-  document.getElementById("btnPartnerNext").onclick=function(){ savePartner(c,true); };
+    '<div class="hint">本页不自动抓取搜索结果。Google、百度优先用英文/当地注册名检索，百度百科用中文名。人工确认后把来源链接、摘要与核验状态回填到这里。</div>'+
+    '<div class="search-row"><button type="button" class="btn" data-search="baike">百度百科检索（中文名）</button>'+
+    '<button type="button" class="btn" data-search="baidu">百度搜索（英文名优先）</button>'+
+    '<button type="button" class="btn" data-search="google">Google 搜索（英文名优先）</button></div>'+
+    '<div class="pgrid">'+PUB_FIELDS.map(function(f){ return fieldHtml(f,p[f[0]],p); }).join("")+'</div>'+
+    '<div class="pgrid" style="margin-top:12px"><div class="field span3'+(p.demoFields.indexOf("pJudgment")>=0&&p.pJudgment?' demo-field':'')+'"><label>领导判断（与公开信息分栏留存）'+(p.demoFields.indexOf("pJudgment")>=0&&p.pJudgment?'<span class="demo-mark">示例</span>':'')+'</label>'+
+    '<textarea data-pf="pJudgment" maxlength="1000" placeholder="对合作方实力、诚意与风险的判断，不要与公开事实混写">'+esc(p.pJudgment||"")+'</textarea></div></div>'+
+    '</div></div>';
 }
-function savePartner(c,next){
-  collectPartner(c);
-  var p=c.partner;
-  var name=p.pNameCn||p.pNameEn||"（未填名称）";
-  var lines=[];
-  PARTNER_SECTIONS.forEach(function(s){
-    var items=s.fields.filter(function(f){return p[f[0]];}).map(function(f){return f[1]+"："+p[f[0]];});
-    if(items.length) lines.push("【"+s.title+"】\n"+items.join("\n"));
-  });
-  if(p.pubSummary||p.pubSource) lines.push("【公开信息回填】\n来源："+(p.pubSource||"未填")+"\n检索日期："+(p.pubDate||"未填")+"\n核验状态："+(p.pubVerify||"未核验")+"\n摘要："+(p.pubSummary||"未填"));
-  DB.records.push({id:"r"+Date.now(),countryId:c.id,date:dateNow(),type:"合作商建档",dimension:null,
-    title:"【合作商档案】"+name,facts:lines.join("\n\n")||"（仅保存了空档案）",
-    judgment:p.pJudgment||"",author:c.owner,createdAt:dateNow()+" "+timeNow(),
-    evidence:"合作商建档 · 公开信息"+(p.pubVerify||"未核验"),photos:[],voice:null});
-  Store.save(DB);
-  showSaved("合作商档案已保存，汇报报告已更新",c.id);
-  if(next){ UI.entryStep=2; renderGuide(); window.scrollTo(0,0); } else renderGuide();
-}
-function collectMode(c){
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mq]"),function(el){
-    if(el.value) c.modeAnswers[el.getAttribute("data-mq")]=el.value;
-    else delete c.modeAnswers[el.getAttribute("data-mq")];
-  });
-  var r=document.getElementById("modeReason");
-  if(r) c.modeReason=r.value.trim();
-}
-function renderStepMode(c){
-  var j=judgeMode(c);
-  if(j.suggested!=="undecided") c.suggestedMode=j.suggested;
-  var judgeHtml=JUDGE_QUESTIONS.map(function(q){
-    return '<div class="field"><label>'+esc(q[1])+'</label><select data-mq="'+q[0]+'"><option value="">还没谈 / 未定</option>'+
-      q[2].map(function(o){ return '<option '+(c.modeAnswers[q[0]]===o?'selected':'')+'>'+esc(o)+'</option>'; }).join("")+'</select></div>';
-  }).join("");
+function modeSectionHtml(c,p,comp){
+  var j=judgeMode(c,p);
+  if(j.suggested!=="undecided") p.suggestedMode=j.suggested;
   var warnHtml=j.warnings.map(function(w){
     return '<div class="warn-box '+(w.level==="amber"?"amber":"")+'"><b>'+(w.level==="amber"?"高风险提示：":"红旗提示：")+'</b>'+esc(w.text)+'</div>';
   }).join("");
-  var sugHtml = j.answered<3
-    ? '<div class="suggest-box">判定题已答 '+j.answered+'/'+JUDGE_QUESTIONS.length+'，至少答 3 题后系统给出建议模式。'+(c.coopMode&&c.coopMode!=="undecided"?('当前已选定：<b class="big">'+esc(modeName(c.coopMode))+'</b>，补齐判定题后系统再复核建议。'):'')+'判定逻辑：合作方有地、出资，我方组团队主导经营的，按自营（约3000㎡小店或大 mall 协助经营）。合作方出资、组团队、担库存，我方收加盟/品牌费并供货的，按加盟。国家级独家授权、多店拓展、可再授权的，为加盟·国家合伙人；只经营一家店、无再授权权的，为加盟·单店加盟。</div>'
-    : '<div class="suggest-box">系统建议模式：<b class="big">'+esc(modeName(j.suggested))+'</b><span class="hint">（自营倾向 '+j.selfScore+' 分 · 加盟倾向 '+j.franScore+' 分，领导可改选）</span>'+
-      (j.reasons.length?'<ul>'+j.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>':'')+'</div>';
   var modeHtml=MODES.map(function(m){
-    return '<button class="mode-card '+(c.coopMode===m.id?'on':'')+'" data-mode="'+m.id+'"><div class="mt">'+esc(m.name)+
+    return '<button type="button" class="mode-card '+(p.coopMode===m.id?'on':'')+'" data-mode="'+m.id+'"><div class="mt">'+esc(m.name)+
       (j.suggested===m.id&&j.answered>=3?' <span class="rec-tag">系统建议</span>':'')+'</div><div class="md">'+esc(m.desc)+'</div></button>';
   }).join("");
-  document.getElementById("stepHost").innerHTML=
-    '<div class="card sec"><div class="step-head"><span class="step-num">2</span><span class="step-title">合作模式判定 · '+esc(c.name)+'</span><span class="step-tip">合作商：'+esc(c.partner.pNameCn||c.partner.pNameEn||"未建档")+' · 先答判定题，再选模式</span></div>'+
-    '<div class="judge-grid">'+judgeHtml+'</div>'+warnHtml+sugHtml+
-    '<div class="sec-label">选定合作模式（领导可改选系统建议）</div><div class="mode-grid">'+modeHtml+'</div>'+
-    '<div class="field"><label>确认 / 改选理由（选填）</label><textarea id="modeReason" placeholder="如：对方虽无零售经验，但愿意我方派店长，故改选自营小店">'+esc(c.modeReason||"")+'</textarea></div>'+
-    '<div class="save-line"><button class="btn" id="btnModeBack">← 返回合作商信息</button>'+
-    '<span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnSaveMode">保存判定</button><button class="btn red" id="btnModeNext">保存并按模式录入 →</button></span></div></div>';
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mq]"),function(el){
-    el.onchange=function(){ collectMode(c); Store.save(DB); renderGuide(); };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
-    b.onclick=function(){ collectMode(c); c.coopMode=b.getAttribute("data-mode"); Store.save(DB); renderGuide(); };
-  });
-  document.getElementById("btnModeBack").onclick=function(){ gotoStep(1); };
-  document.getElementById("btnSaveMode").onclick=function(){ saveMode(c,false); };
-  document.getElementById("btnModeNext").onclick=function(){ saveMode(c,true); };
+  var judgeHtml="";
+  if(UI.judgeOpen){
+    var qs=JUDGE_QUESTIONS.map(function(q){
+      var demo=p.demoJudge.indexOf(q[0])>=0&&p.modeAnswers[q[0]];
+      return '<div class="field'+(demo?' demo-field':'')+'"><label>'+esc(q[1])+(demo?'<span class="demo-mark">示例预答，改后计入</span>':'')+'</label><select data-mq="'+q[0]+'"><option value="">还没谈 / 未定</option>'+
+        q[2].map(function(o){ return '<option '+(p.modeAnswers[q[0]]===o?'selected':'')+'>'+esc(o)+'</option>'; }).join("")+'</select></div>';
+    }).join("");
+    var sug=j.answered<3
+      ? '<div class="suggest-box">判定题已答 '+j.answered+'/'+JUDGE_QUESTIONS.length+'，至少答 3 题后系统给出建议模式。判定逻辑：合作方有地、出资，我方组团队主导经营是自营；对方组团队、担库存、自主经营是加盟。</div>'
+      : '<div class="suggest-box">系统建议模式：<b class="big">'+esc(modeName(j.suggested))+'</b><span class="hint">（自营倾向 '+j.selfScore+' 分 · 加盟倾向 '+j.franScore+' 分，领导可改选）</span>'+
+        (j.reasons.length?'<ul>'+j.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>':'')+'</div>';
+    judgeHtml='<div class="judge-grid">'+qs+'</div>'+sug;
+  }
+  return '<div class="card sec sec-block" id="sec-mode">'+
+    sectionHead(2,"模式判定","可直接选模式；拿不准时再答判定题",comp)+
+    '<div class="hint">当前合作商：'+esc(partnerName(p))+(p.isDemo?'（示例）':'')+' · 当前模式：<b>'+esc(modeName(p.coopMode))+'</b></div>'+
+    warnHtml+
+    '<div class="mode-grid">'+modeHtml+'</div>'+
+    '<div class="judge-toggle-row"><button type="button" class="btn" id="btnToggleJudge">'+(UI.judgeOpen?'收起判定题':'用判定题定模式（已答 '+j.answered+'/8）')+'</button>'+
+    '<span class="hint">判定题不是前置门槛，测算和风险区可以先填</span></div>'+
+    judgeHtml+
+    '<div class="field"><label>确认 / 改选理由（选填）</label><textarea id="modeReason" placeholder="如：对方虽无零售经验，但愿意我方派店长，故改选自营小店">'+esc(p.modeReason||"")+'</textarea></div>'+
+    '</div>';
 }
-function saveMode(c,next){
-  collectMode(c);
-  var j=judgeMode(c);
-  if(j.suggested!=="undecided") c.suggestedMode=j.suggested;
-  var lines=JUDGE_QUESTIONS.map(function(q){ return q[1]+" "+(c.modeAnswers[q[0]]||"还没谈"); });
-  lines.push("系统建议："+modeName(c.suggestedMode||"undecided")+"（自营倾向 "+j.selfScore+" · 加盟倾向 "+j.franScore+"）");
-  if(j.reasons.length) lines.push("建议理由：\n- "+j.reasons.join("\n- "));
-  if(j.warnings.length) lines.push("风险提示：\n- "+j.warnings.map(function(w){return w.text;}).join("\n- "));
-  lines.push("领导选定："+modeName(c.coopMode));
-  DB.records.push({id:"r"+Date.now(),countryId:c.id,date:dateNow(),type:"模式判定",dimension:null,
-    title:"【模式判定】"+modeName(c.coopMode),facts:lines.join("\n"),
-    judgment:c.modeReason||"",author:c.owner,createdAt:dateNow()+" "+timeNow(),
-    evidence:"模式判定题 · 系统建议 "+modeName(c.suggestedMode||"undecided"),photos:[],voice:null});
-  Store.save(DB);
-  showSaved("模式判定已保存："+modeName(c.coopMode)+"，汇报报告已同步更新",c.id);
-  if(next){ UI.entryStep=3; var cards=cardsForMode(c.coopMode); if(cards.length) UI.guideDim=cards[0].id; renderGuide(); window.scrollTo(0,0); }
-  else renderGuide();
-}
-function cardTile(c,card){
-  var ans=cardAnswered(c,card), tot=card.questions.length;
+function cardTile(c,card,p){
+  var ans=cardAnswered(c,card,p), tot=card.questions.length;
   var gateMiss=card.gate&&ans===0;
-  return '<button class="pcard '+(UI.guideDim===card.id?'on':'')+(gateMiss?' gate-miss':'')+'" data-card="'+card.id+'">'+
+  return '<button type="button" class="pcard '+(UI.guideDim===card.id?'on':'')+(gateMiss?' gate-miss':'')+'" data-card="'+card.id+'">'+
     '<div class="pt">'+esc(card.title)+(card.gate?'<span class="badge '+(gateMiss?'gate':'gateok')+'">'+(gateMiss?'关口关键项缺失':'关口卡')+'</span>':'')+'</div>'+
     '<div class="pw">'+esc(card.why.slice(0,64))+'…</div>'+
-    '<div class="pf"><span class="badge '+(ans?'done':'miss')+'">已答 '+ans+'/'+tot+'</span><span class="hint">'+tot+' 个具体问题 · 非必填</span></div></button>';
+    '<div class="pf"><span class="badge '+(ans?'done':'miss')+'">已答 '+ans+'/'+tot+'</span><span class="hint">答满 3 项关键问题计满</span></div></button>';
 }
-function renderStepCards(c){
-  var cards=cardsForMode(c.coopMode);
-  var all=cards.concat(GENERIC_CARDS);
-  if(!all.filter(function(x){return x.id===UI.guideDim;}).length) UI.guideDim=all[0].id;
-  var head;
-  if(c.coopMode==="undecided"){
-    head='<div class="warn-box amber"><b>模式未定：</b>选定模式前不展示模式专属卡（如自营测算、加盟条款）。先完成第二步判定，或先录下方通用底座。</div>';
-  }else{
-    head='<div class="ok-box">当前模式：<b>'+esc(modeName(c.coopMode))+'</b>'+(c.suggestedMode&&c.suggestedMode!==c.coopMode?'（系统曾建议：'+esc(modeName(c.suggestedMode))+'，以领导选定为准）':'')+'。先录模式专属卡，通用底座排在其后。关口关键项缺失标红。</div>';
+function cardsForSection(p,section){
+  var modeCards=cardsForMode(p.coopMode);
+  if(section==="calc"){
+    return modeCards.filter(function(x){return x.cat==="calc"||x.cat==="ops"||x.cat==="gate";})
+      .concat(GENERIC_CARDS.filter(function(x){return x.id!=="d8";}));
   }
+  var risk=modeCards.filter(function(x){return x.cat==="risk";});
+  return risk.concat([GENERIC_CARDS[5]]);
+}
+function cardsSectionHtml(c,p,section,comp){
+  var cards=cardsForSection(p,section);
+  var isCalc=section==="calc";
+  var note="";
+  if(p.coopMode==="undecided"){
+    note='<div class="warn-box amber"><b>模式未定：</b>先录通用底座。选定模式后，这里会出现'+(isCalc?'自营测算、加盟条款等模式专属卡':'模式专属风险卡')+'。</div>';
+  }else{
+    note='<div class="ok-box">当前模式：<b>'+esc(modeName(p.coopMode))+'</b>。模式专属卡在前，通用底座在后。关口关键项缺失标红。</div>';
+  }
+  return '<div class="card sec sec-block" id="sec-'+section+'">'+
+    sectionHead(isCalc?3:4,isCalc?"项目测算与推进":"风险核验",
+      isCalc?"每卡含为什么问、具体问题、合格证据、红旗信号":"风险单列显示，不拖低完整度均值",comp)+
+    note+
+    '<div class="card-grid">'+cards.map(function(x){return cardTile(c,x,p);}).join("")+'</div>'+
+    '<div id="qaHost-'+section+'"></div></div>';
+}
+function renderGuide(keepScroll){
+  var y=window.scrollY||0;
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var comp=completeness(c,p);
+  var compOf=function(k){ return comp.filter(function(x){return x.key===k;})[0]; };
+  document.getElementById("entryBar").innerHTML=
+    flagImg(c)+'<select id="entryCountry" aria-label="选择国家">'+DB.countries.map(function(x){
+      return '<option value="'+x.id+'" '+(x.id===c.id?'selected':'')+'>'+esc(x.name)+'</option>';
+    }).join("")+'</select>'+
+    '<button type="button" class="btn" id="btnAddCountry">＋ 新增国家</button>'+
+    '<span class="autosave" id="autosaveStatus">'+(UI.lastSavedAt?('已自动保存 '+UI.lastSavedAt):'改动自动保存为草稿')+'</span>'+
+    '<span class="pending-chip'+(p.pendingChanges.length?'':' none')+'" id="pendingChip">'+(p.pendingChanges.length?('待发布变更 '+p.pendingChanges.length+' 项'):'无待发布变更')+'</span>'+
+    '<span class="comp-chips" id="compChips">'+compChipsHtml(c,p)+'</span>'+
+    '<span class="spacer"></span>'+
+    '<button type="button" class="btn red" id="btnOpenPublish">发布为动态</button>';
   document.getElementById("stepHost").innerHTML=
-    '<div class="card sec"><div class="step-head"><span class="step-num">3</span><span class="step-title">按模式录入 · '+esc(c.name)+'</span><span class="step-tip">每卡含为什么问、具体问题、合格证据、红旗信号；语音/文字/照片均可，全部非必填</span></div>'+
-    head+
-    (cards.length?'<div class="sec-label">'+esc(modeName(c.coopMode))+'专属卡</div><div class="card-grid">'+cards.map(function(x){return cardTile(c,x);}).join("")+'</div>':'')+
-    '<div class="sec-label">通用底座（两种模式都要录）</div><div class="card-grid">'+GENERIC_CARDS.map(function(x){return cardTile(c,x);}).join("")+'</div>'+
-    '<div class="save-line"><button class="btn" id="btnCardsBack">← 返回合作模式</button><span class="hint">点选卡片后在下方逐题回答并保存</span></div></div>';
-  Array.prototype.forEach.call(document.querySelectorAll("[data-card]"),function(b){
-    b.onclick=function(){ UI.guideDim=b.getAttribute("data-card"); renderGuide();
-      var h=document.getElementById("qaHost"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); };
-  });
-  document.getElementById("btnCardsBack").onclick=function(){ gotoStep(2); };
+    partnerSectionHtml(c,p,compOf("partner"))+
+    modeSectionHtml(c,p,compOf("mode"))+
+    cardsSectionHtml(c,p,"calc",compOf("calc"))+
+    cardsSectionHtml(c,p,"risk",compOf("risk"));
   renderQAPanel();
+  bindEntryEvents(c,p);
+  bindCompChips();
+  if(keepScroll) window.scrollTo(0,y);
+}
+function bindEntryEvents(c,p){
+  document.getElementById("entryCountry").onchange=function(e){
+    autosave(true); UI.countryId=e.target.value; UI.judgeOpen=false; UI.deleteArm=""; renderGuide();
+  };
+  document.getElementById("btnAddCountry").onclick=openNewCountry;
+  document.getElementById("btnOpenPublish").onclick=function(){ openPublish(); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-partner-tab]"),function(b){
+    b.onclick=function(){
+      autosave(true); c.activePartnerId=b.getAttribute("data-partner-tab"); syncActive(c);
+      UI.judgeOpen=false; UI.deleteArm=""; autosave(true); renderGuide();
+    };
+  });
+  document.getElementById("btnAddPartner").onclick=function(){
+    autosave(true);
+    var np=newPartnerObj(false);
+    c.partners.push(np); c.activePartnerId=np.id; syncActive(c);
+    UI.judgeOpen=false; autosave(true); renderGuide();
+    showMsg("已新增空白合作商，判定题和测算卡都是空白，填多少算多少");
+    var f=document.querySelector('[data-pf="pNameCn"]'); if(f) f.focus();
+  };
+  var clearBtn=document.getElementById("btnClearDemo");
+  if(clearBtn) clearBtn.onclick=function(){
+    var np=newPartnerObj(false);
+    c.partners=c.partners.filter(function(x){return x.id!==p.id;});
+    c.partners.push(np); c.activePartnerId=np.id; c.demoCleared=true; syncActive(c);
+    UI.judgeOpen=false; autosave(true); renderGuide();
+    showMsg("示例合作商已清空，现在是空白档案");
+  };
+  var delBtn=document.getElementById("btnDeletePartner");
+  if(delBtn) delBtn.onclick=function(){
+    if(UI.deleteArm!==p.id){ UI.deleteArm=p.id; renderGuide(true); return; }
+    c.partners=c.partners.filter(function(x){return x.id!==p.id;});
+    c.activePartnerId=c.partners[0].id; syncActive(c); UI.deleteArm="";
+    autosave(true); renderGuide(); showMsg("合作商已删除");
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-search]"),function(b){
+    b.onclick=function(){ partnerSearch(b.getAttribute("data-search")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pf]"),function(el){
+    var handler=function(){
+      var key=el.getAttribute("data-pf");
+      var old=p[key]||"", val=el.value;
+      if(val===old) return;
+      p[key]=val;
+      if(p.demoFields.indexOf(key)>=0){
+        p.demoFields=p.demoFields.filter(function(k){return k!==key;});
+        var wrap=el.closest?el.closest(".field"):null;
+        if(wrap){ wrap.classList.remove("demo-field");
+          var mark=wrap.querySelector(".demo-mark"); if(mark) mark.remove(); }
+      }
+      trackChange(p,key,fieldLabel(key),old,val,
+        (key==="pubVerify"||key==="pubSummary"||key==="pubSource"||key==="pConsistency"||key==="pLitigation")?"risk":"partner");
+      if(val&&(key==="pPropArea"||key==="pFounded")&&!/^[0-9.,\s]+$/.test(val))
+        showMsg(fieldLabel(key)+"建议填数字（当前："+val+"），测算与模式判定按数字读取");
+      if(val&&key==="pubDate"&&!validDateStr(val))
+        showMsg("检索日期格式不对，请用日期控件选择（YYYY-MM-DD）");
+      autosave();
+    };
+    el.oninput=handler; el.onchange=handler;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+    b.onclick=function(){
+      var old=p.coopMode, val=b.getAttribute("data-mode");
+      if(val===old) return;
+      p.coopMode=val; syncActive(c);
+      trackChange(p,"coopMode","合作模式",modeName(old),modeName(val),"mode");
+      autosave(true); renderGuide(true);
+    };
+  });
+  var tj=document.getElementById("btnToggleJudge");
+  if(tj) tj.onclick=function(){ UI.judgeOpen=!UI.judgeOpen; renderGuide(true); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mq]"),function(el){
+    el.onchange=function(){
+      var key=el.getAttribute("data-mq"), old=p.modeAnswers[key]||"", val=el.value;
+      if(val) p.modeAnswers[key]=val; else delete p.modeAnswers[key];
+      p.demoJudge=p.demoJudge.filter(function(k){return k!==key;});
+      var q=JUDGE_QUESTIONS.filter(function(x){return x[0]===key;})[0];
+      trackChange(p,"mq:"+key,"判定题："+(q?q[1]:key),old,val,"mode");
+      autosave(true); renderGuide(true);
+    };
+  });
+  var mr=document.getElementById("modeReason");
+  if(mr) mr.oninput=function(){
+    var old=p.modeReason||""; p.modeReason=mr.value;
+    trackChange(p,"modeReason","模式确认/改选理由",old,mr.value,"mode"); autosave();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-card]"),function(b){
+    b.onclick=function(){
+      UI.guideDim=b.getAttribute("data-card"); renderGuide(true);
+      var host=document.querySelector(".qa-panel");
+      if(host) host.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  });
+}
+function currentCard(c,p){
+  var all=cardsForSection(p,"calc").concat(cardsForSection(p,"risk"));
+  var card=all.filter(function(x){return x.id===UI.guideDim;})[0];
+  if(!card){ card=cardsForSection(p,"calc")[0]; UI.guideDim=card.id; }
+  return card;
 }
 function renderQAPanel(){
-  var c=getCountry(UI.countryId); normalizeCountry(c);
-  var card=cardsForMode(c.coopMode).filter(function(x){return x.id===UI.guideDim;})[0]||GENERIC_CARDS.filter(function(x){return x.id===UI.guideDim;})[0]||findCard(UI.guideDim);
-  if(!card){ document.getElementById("qaHost").innerHTML=""; return; }
-  var key=UI.countryId+"_"+card.id;
-  if(!UI.answers[key]) UI.answers[key]={};
-  if(!UI.qPhotos[key]) UI.qPhotos[key]={};
-  var saved=(c.cardAnswers&&c.cardAnswers[card.id])||{};
-  var ans=UI.answers[key], phs=UI.qPhotos[key];
-  card.questions.forEach(function(q,i){ if(ans[i]===undefined&&saved[i]) ans[i]=saved[i]; });
-  var answered=cardAnswered(c,card);
-  var gateMiss=card.gate&&answered===0&&!Object.keys(ans).some(function(k){return String(ans[k]).trim();});
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var card=currentCard(c,p);
+  var section=(card.cat==="risk"||card.id==="d8")?"risk":"calc";
+  ["calc","risk"].forEach(function(sec){
+    var h=document.getElementById("qaHost-"+sec); if(h) h.innerHTML="";
+  });
+  var host=document.getElementById("qaHost-"+section);
+  if(!host) return;
+  var saved=(p.cardAnswers&&p.cardAnswers[card.id])||{};
+  var photos=(p.cardPhotos&&p.cardPhotos[card.id])||{};
+  var answered=cardAnswered(c,card,p);
+  var gateMiss=card.gate&&answered===0;
   var qHtml=card.questions.map(function(q,i){
-    var p=phs[i]||[];
-    return '<div class="q-item"><div class="q-q"><span class="qn">Q'+(i+1)+'</span><span>'+esc(q)+'</span><span class="hint" style="margin-left:auto;white-space:nowrap">可跳过</span></div>'+
-      '<div class="q-tools"><textarea data-qa="'+i+'" placeholder="写具体数字、条款或结论；早期可写区间并注明假设来源">'+(ans[i]?esc(ans[i]):'')+'</textarea>'+
-      '<button class="mini-tool" data-voice="1">按住说</button>'+
-      '<button class="mini-tool" data-qphoto="'+i+'">＋照片</button></div>'+
-      (p.length?'<div class="q-photos">'+p.map(function(src){return '<img src="'+src+'" alt="问题照片">';}).join("")+'</div>':'')+
+    var demo=p.demoCards.indexOf(card.id+":"+i)>=0&&saved[i];
+    var ph=photos[i]||[];
+    return '<div class="q-item"><div class="q-q"><span class="qn">Q'+(i+1)+'</span><span>'+esc(q)+'</span>'+
+      (demo?'<span class="demo-mark">示例回答，改后计入</span>':'')+
+      '<span class="hint" style="margin-left:auto;white-space:nowrap">可跳过</span></div>'+
+      '<div class="q-tools"><textarea maxlength="2000" data-qa="'+i+'"'+(demo?' style="background:#fdfaf2;border-style:dashed"':'')+' placeholder="写具体数字、条款或结论；早期可写区间并注明假设来源">'+esc(saved[i]||"")+'</textarea>'+
+      '<button type="button" class="mini-tool" data-voice="1">语音（待接入）</button>'+
+      '<button type="button" class="mini-tool" data-qphoto="'+i+'">＋照片</button></div>'+
+      (ph.length?'<div class="q-photos">'+ph.filter(function(x){return !!safeImgSrc(x);}).map(function(src){return '<img src="'+esc(safeImgSrc(src))+'" alt="问题照片">';}).join("")+'</div>':'')+
     '</div>';
   }).join("");
-  document.getElementById("qaHost").innerHTML=
+  host.innerHTML=
     '<div class="card qa-panel"><div class="sec-head"><h2>'+esc(card.title)+'</h2>'+
-    '<span class="hint">'+esc(modeName(c.coopMode))+' · 已答 '+answered+'/'+card.questions.length+' · 录入人：'+esc(c.owner)+'</span></div>'+
-    (gateMiss?'<div class="warn-box"><b>关口关键项缺失：</b>这张卡是'+esc(modeName(c.coopMode))+'的关口卡，尚未录入任何一项。进入下一阶段（签约/装修/开业）前必须补齐。</div>':'')+
+    '<span class="hint">'+esc(modeName(p.coopMode))+' · 已答 '+answered+'/'+card.questions.length+' · 录入人：'+esc(c.owner)+'</span></div>'+
+    (gateMiss?'<div class="warn-box"><b>关口关键项缺失：</b>这张卡是关口卡，还没录入。进入签约、装修、开业前补齐。</div>':'')+
     '<div class="why-grid">'+
       '<div class="why-box"><div class="wl">为什么问</div>'+esc(card.why)+'</div>'+
       '<div class="why-box"><div class="wl">合格证据</div>'+esc(card.evidence)+'</div>'+
       '<div class="why-box red"><div class="wl">红旗信号</div>'+esc(card.redflag)+'</div>'+
     '</div>'+qHtml+
     '<div class="judgment-line"><label>领导判断 / 必须投入的关键点（选填，与客观回答分栏留存）</label>'+
-    '<textarea id="gJudgment" placeholder="对这张卡的判断、风险或下一步要盯的点"></textarea></div>'+
-    '<div class="save-line"><span class="hint">保存后归档到「'+esc(c.name)+'」时间轴，四项完整度同步更新</span>'+
-    '<button class="btn red" id="btnSaveGuide">保存这张卡</button></div></div>';
-  Array.prototype.forEach.call(document.querySelectorAll("[data-qa]"),function(t){
-    t.oninput=function(){ UI.answers[key][t.getAttribute("data-qa")]=t.value; };
+    '<textarea id="gJudgment" maxlength="1000" placeholder="对这张卡的判断、风险或下一步要盯的点">'+esc(p.cardJudgments[card.id]||"")+'</textarea></div>'+
+    '<div class="save-line"><span class="hint">回答自动保存为草稿，不生成动态。确认后点「发布为动态」</span>'+
+    '<button type="button" class="btn red" id="btnQaPublish">发布为动态</button></div></div>';
+  Array.prototype.forEach.call(host.querySelectorAll("[data-qa]"),function(t){
+    t.oninput=function(){
+      var i=t.getAttribute("data-qa");
+      if(!p.cardAnswers[card.id]) p.cardAnswers[card.id]={};
+      var old=p.cardAnswers[card.id][i]||"";
+      p.cardAnswers[card.id][i]=t.value;
+      p.demoCards=p.demoCards.filter(function(k){return k!==card.id+":"+i;});
+      trackChange(p,"card:"+card.id+":"+i,card.title+" Q"+(Number(i)+1),old,t.value,section);
+      autosave();
+    };
+    t.onblur=function(){ renderGuide(true); };
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-voice]"),function(b){
+  var gj=document.getElementById("gJudgment");
+  if(gj) gj.oninput=function(){
+    var old=p.cardJudgments[card.id]||""; p.cardJudgments[card.id]=gj.value;
+    trackChange(p,"cardJudge:"+card.id,card.title+" 领导判断",old,gj.value,section); autosave();
+  };
+  Array.prototype.forEach.call(host.querySelectorAll("[data-voice]"),function(b){
     b.onclick=function(){ document.getElementById("voiceMask").classList.add("open"); };
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-qphoto]"),function(b){
-    b.onclick=function(){ UI.photoTarget=Number(b.getAttribute("data-qphoto"));
+  Array.prototype.forEach.call(host.querySelectorAll("[data-qphoto]"),function(b){
+    b.onclick=function(){
+      UI.photoTarget=Number(b.getAttribute("data-qphoto"));
       document.getElementById("photoForQ").textContent=card.title+" · Q"+(UI.photoTarget+1)+"："+card.questions[UI.photoTarget];
-      document.getElementById("qPhotoPreview").innerHTML=(UI.qPhotos[key][UI.photoTarget]||[]).map(function(p){return '<img src="'+p+'" alt="已附照片">';}).join("");
+      var cur=((p.cardPhotos[card.id]||{})[UI.photoTarget])||[];
+      document.getElementById("qPhotoPreview").innerHTML=cur.filter(function(x){return !!safeImgSrc(x);}).map(function(src){return '<img src="'+esc(safeImgSrc(src))+'" alt="已附照片">';}).join("");
       document.getElementById("photoMask").classList.add("open");
     };
   });
-  document.getElementById("btnSaveGuide").onclick=function(){ saveGuideCard(c,card,key); };
+  document.getElementById("btnQaPublish").onclick=function(){ openPublish(); };
 }
-function saveGuideCard(c,card,key){
-  var ans=UI.answers[key]||{}, phs=UI.qPhotos[key]||{};
-  var lines=[], photos=[], answered=0;
-  if(!c.cardAnswers) c.cardAnswers={};
-  if(!c.cardAnswers[card.id]) c.cardAnswers[card.id]={};
-  card.questions.forEach(function(q,i){
-    var a=(ans[i]||"").trim();
-    if(a){ answered++; lines.push("Q"+(i+1)+" "+q+"\n答："+a); c.cardAnswers[card.id][i]=a; }
-    if(phs[i]&&phs[i].length){ answered++; lines.push("Q"+(i+1)+" 附现场照片 "+phs[i].length+" 张"); photos=photos.concat(phs[i]); }
+/* ===== 发布为动态：只有发布和快速记录生成动态 ===== */
+function openPublish(){
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var d=p.publishDraft||{};
+  var pend=p.pendingChanges||[];
+  document.getElementById("pubChangeNote").textContent=pend.length
+    ? ("本次发布包含 "+pend.length+" 项待发布变更（"+c.name+" · "+partnerName(p)+"）。发布后变更计入汇报报告的档案摘要与本期变更。")
+    : ("当前没有待发布变更。可以直接发布一条进展动态（"+c.name+" · "+partnerName(p)+"）。");
+  var list=document.getElementById("pubChangeList");
+  if(pend.length){
+    list.style.display="block";
+    list.innerHTML="<ul style='margin:0;padding-left:18px'>"+pend.map(function(ch){
+      var to=String(ch.to||"（清空）"); if(to.length>60) to=to.slice(0,60)+"…";
+      return "<li>"+esc(ch.label)+"："+esc(to)+"</li>";
+    }).join("")+"</ul>";
+  }else list.style.display="none";
+  var titleEl=document.getElementById("pubTitle");
+  titleEl.value=d.title||(pend.length?("【"+c.name+"】"+partnerName(p)+" 档案更新（"+pend.length+" 项变更）"):"");
+  document.getElementById("pubFacts").value=d.facts||"";
+  var judgePrefill=d.judgment;
+  if(judgePrefill===undefined){
+    var judgeChange=pend.filter(function(ch){return ch.key==="pJudgment"||ch.key.indexOf("cardJudge:")===0;})[0];
+    judgePrefill=judgeChange?judgeChange.to:"";
+  }
+  document.getElementById("pubJudgment").value=judgePrefill||"";
+  document.getElementById("pubEvidence").value=d.evidence||(pend.length?"档案变更":"");
+  document.getElementById("pubAuthor").value=d.author||c.owner;
+  ["pubTitle","pubFacts","pubJudgment","pubEvidence","pubAuthor"].forEach(function(id){
+    document.getElementById(id).oninput=function(){
+      p.publishDraft={title:document.getElementById("pubTitle").value,
+        facts:document.getElementById("pubFacts").value,
+        judgment:document.getElementById("pubJudgment").value,
+        evidence:document.getElementById("pubEvidence").value,
+        author:document.getElementById("pubAuthor").value};
+      autosave();
+    };
   });
-  var judgment=(document.getElementById("gJudgment").value||"").trim();
-  if(!answered&&!judgment){ showMsg("还没有填写任何回答或判断，可直接关闭；全部非必填"); return; }
-  var rec={id:"r"+Date.now(),countryId:c.id,date:dateNow(),type:"维度考察",dimension:card.id,
-    title:"【"+card.title+"】"+modeName(c.coopMode)+"录入（已答 "+answered+" 项）",
-    facts:lines.join("\n\n")||"（仅填写了领导判断）",judgment:judgment,
-    author:c.owner,createdAt:dateNow()+" "+timeNow(),evidence:"精细化录入卡 · "+card.title+" · 合格证据："+card.evidence,
-    photos:photos,voice:{status:"移动端待接入",transcript:null,audioRef:null,duration:null}};
-  DB.records.push(rec); Store.save(DB);
-  UI.answers[key]={}; UI.qPhotos[key]={};
-  UI.filterType="全部"; UI.filterDim="all"; openCountry(c.id);
-  showSaved("已保存，汇报报告已更新",c.id);
+  document.getElementById("publishMask").classList.add("open");
+}
+function doPublish(){
+  var c=getCountry(UI.countryId), p=activePartner(c);
+  var title=document.getElementById("pubTitle").value.trim();
+  var facts=document.getElementById("pubFacts").value.trim();
+  var pend=(p.pendingChanges||[]).slice();
+  if(!title){ showMsg("请填写动态标题"); document.getElementById("pubTitle").focus(); return; }
+  if(!checkLen(document.getElementById("pubTitle"),80,"标题")) return;
+  if(!checkLen(document.getElementById("pubFacts"),2000,"客观记录")) return;
+  if(!facts&&!pend.length){ showMsg("还没有客观记录，也没有待发布变更，先填一项再发布"); document.getElementById("pubFacts").focus(); return; }
+  var section="partner";
+  if(pend.length){
+    var counts={}; pend.forEach(function(ch){ counts[ch.section]=(counts[ch.section]||0)+1; });
+    section=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+  }
+  var rec={id:"r"+Date.now(),countryId:c.id,partnerId:p.id,date:dateNow(),ts:Date.now(),
+    type:"进展发布",dimension:null,section:section,title:title,
+    facts:facts||("本次发布含 "+pend.length+" 项档案变更，明细见下方变更项。"),
+    judgment:document.getElementById("pubJudgment").value.trim(),
+    author:document.getElementById("pubAuthor").value.trim()||c.owner,
+    createdAt:dateNow()+" "+timeNow(),
+    evidence:document.getElementById("pubEvidence").value.trim()||"档案变更",
+    photos:[],voice:null,published:true,isDemo:false,changeItems:pend};
+  DB.records.push(rec);
+  p.pendingChanges=[]; p.publishDraft={};
+  p.publishedSnapshot=partnerSummary(p);
+  c.everPublished=true;
+  autosave(true);
+  document.getElementById("publishMask").classList.remove("open");
+  renderGuide(true);
+  showSaved("已发布，最新动态已更新",c.id,rec.id);
 }
 function renderQuickForm(){
+  var d=DB.quickDraft||{};
+  if(d.countryId&&DB.countries.some(function(c){return c.id===d.countryId;})) UI.countryId=d.countryId;
   document.getElementById("eCountry").innerHTML = DB.countries.map(function(c){
     return '<option value="'+c.id+'" '+(c.id===UI.countryId?'selected':'')+'>'+esc(c.name)+'</option>';
   }).join("");
-  if(!document.getElementById("eDate").value) document.getElementById("eDate").value = dateNow();
+  document.getElementById("eDate").value=d.date||dateNow();
+  if(d.type) document.getElementById("eType").value=d.type;
+  if(d.section) document.getElementById("eSection").value=d.section;
+  ["eTitle","eFacts","eJudgment","eEvidence"].forEach(function(id){
+    document.getElementById(id).value=d[id.slice(1).toLowerCase()]||"";
+  });
   syncOwner();
+  if(d.author) document.getElementById("eAuthor").value=d.author;
+  updatePreview();
+}
+function saveQuickDraft(){
+  DB.quickDraft={
+    countryId:document.getElementById("eCountry").value,
+    partnerId:document.getElementById("ePartner").value,
+    date:document.getElementById("eDate").value,
+    type:document.getElementById("eType").value,
+    section:document.getElementById("eSection").value,
+    author:document.getElementById("eAuthor").value,
+    title:document.getElementById("eTitle").value,
+    facts:document.getElementById("eFacts").value,
+    judgment:document.getElementById("eJudgment").value,
+    evidence:document.getElementById("eEvidence").value
+  };
+  autosave();
 }
 function syncOwner(){
   var c = getCountry(document.getElementById("eCountry").value);
+  UI.countryId=c.id;
   document.getElementById("eCountryFlag").innerHTML = flagImg(c,"sm");
+  var d=DB.quickDraft||{};
+  document.getElementById("ePartner").innerHTML=c.partners.map(function(pp){
+    return '<option value="'+pp.id+'" '+((d.partnerId===pp.id||(!d.partnerId&&pp.id===c.activePartnerId))?'selected':'')+'>'+esc(partnerName(pp))+(pp.isDemo?'（示例）':'')+'</option>';
+  }).join("");
   document.getElementById("eAuthor").value = c.owner;
   updatePreview();
 }
@@ -2092,11 +3005,25 @@ function renderAdmin(){
     return '<tr><td>'+flagImg(c,"sm")+'<b>'+esc(c.name)+'</b></td><td>'+esc(modeName(c.coopMode))+'</td><td>'+STAGES[c.stage]+'</td><td>'+completeness(c).map(function(x){return x.name.replace('合作商档案','档案').replace('模式判定','判定').replace('项目测算','测算').replace('风险核验','风险')+' '+x.pct+'%';}).join(' · ')+'</td>'+
       '<td>'+esc(c.owner)+'</td><td>'+badge+'</td>'+
       '<td class="hint">'+(h?(esc(h.date)+' · '+esc(h.from)+' → '+esc(h.to)):'暂无交接')+'</td>'+
-      '<td><button class="btn sm" data-transfer="'+c.id+'">'+(c.ownerStatus==="exploring"?'发起交接':'重新指定')+'</button></td></tr>';
+      '<td><span style="display:inline-flex;gap:6px;flex-wrap:wrap"><button class="btn sm entry-only" data-transfer="'+c.id+'">'+(c.ownerStatus==="exploring"?'发起交接':'重新指定')+'</button>'+
+      '<button class="btn sm entry-only" data-rename="'+c.id+'">改名</button>'+
+      '<button class="btn sm entry-only" data-delcountry="'+c.id+'">删除国家</button></span></td></tr>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-transfer]"),function(b){
     b.onclick=function(){ openTransfer(b.getAttribute("data-transfer")); };
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rename]"),function(b){
+    b.onclick=function(){
+      UI.renameId=b.getAttribute("data-rename");
+      document.getElementById("rnName").value=getCountry(UI.renameId).name;
+      document.getElementById("renameMask").classList.add("open");
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-delcountry]"),function(b){
+    b.onclick=function(){ deleteCountry(b.getAttribute("data-delcountry")); };
+  });
+  var su=document.getElementById("storageUsage");
+  if(su) su.textContent=storageUsageText();
   var perms = [
     ["录入各国进展与提示卡","✓","—","✓"],
     ["查看全部国家进展总览","✓","✓","✓"],
@@ -2111,13 +3038,96 @@ function renderAdmin(){
   }).join("");
   document.getElementById("schemaBox").textContent =
     "Store（当前 localStorage）→ 未来 REST API 迁移点\n"+
-    "countries   : id, name, flag, mode, coopMode(self_small|self_mall|franchise_country加盟·国家合伙人|franchise加盟·单店|undecided), suggestedMode, modeAnswers{}, modeReason, partner{主体/资源/可信度/意图/公开信息回填}, cardAnswers{}, stage, owner, ownerStatus, milestones[]\n"+
-    "records     : id, countryId, date, type(合作商建档|模式判定|维度考察|…), dimension(卡片id), title, facts, judgment, author, createdAt, evidence, photos[], voice{}\n"+
+    "countries   : id, name, flag, mode, partners[](每国多合作商，各含 coopMode/modeAnswers/cardAnswers/pendingChanges待发布变更/publishedSnapshot已发布摘要), activePartnerId, stage, owner, ownerStatus, milestones[]\n"+
+    "records     : id, countryId, partnerId, date, type(进展发布|合作伙伴到访|…), section(partner|mode|calc|risk|none), title, facts, judgment, author, createdAt, evidence, changeItems[], published, photos[], voice{}\n"+
+    "保存语义    : 档案/判定/卡片编辑自动保存为草稿并记待发布变更，不生成动态；点「发布为动态」或快速记录发布后才进动态与汇报\n"+
     "公开信息    : 当前一键检索百度百科/百度/Google 后人工回填（来源链接+日期+摘要+核验状态）；正式版接搜索接口自动同步\n"+
     "handovers   : id, countryId, from, to, date, note\n"+
     "users       : id, name, role(leader | leadership | admin)\n"+
     "attachments : id, recordId, kind(photo | voice), ref, meta, questionIndex\n\n"+
+    "数据迁移    : 管理设置可导出/导入 JSON 数据包（导入前自动备份）；保存失败显式报错并提示导出抢救\n"+
+    "查看模式    : 顶部可切换只读查看（隐藏录入入口，防误改，非权限控制）；角色权限表为正式版规划，尚未生效\n"+
+    "语音        : 转写尚未接入，入口已如实标注「待接入」；正式版接移动端转写与原音存档\n"+
     "迁移方式：仅替换 Store.load / Store.save 为接口调用；不依赖企业微信工作台，预留 SSO 接入位。";
+}
+
+function deleteCountry(id){
+  if(DB.countries.length<=1){ showMsg("至少保留一个国家，不能删除最后一个"); return; }
+  var c=getCountry(id);
+  var n=DB.records.filter(function(r){return r.countryId===id;}).length;
+  askConfirm("删除国家「"+c.name+"」？",
+    "该国合作商档案与 "+n+" 条动态将一并删除，汇报中不再出现。删除后可撤销一次；重要数据请先在上方导出数据包。",
+    "确认删除",function(){
+      var idx=DB.countries.indexOf(c);
+      var removedRecords=DB.records.filter(function(r){return r.countryId===id;});
+      var removedHandovers=DB.handovers.filter(function(h){return h.countryId===id;});
+      DB.countries.splice(idx,1);
+      DB.records=DB.records.filter(function(r){return r.countryId!==id;});
+      DB.handovers=DB.handovers.filter(function(h){return h.countryId!==id;});
+      if(UI.countryId===id) UI.countryId=DB.countries[0].id;
+      autosave(true); renderAdmin();
+      showUndo("已删除国家「"+c.name+"」",function(){
+        DB.countries.splice(Math.min(idx,DB.countries.length),0,c);
+        DB.records=DB.records.concat(removedRecords);
+        DB.handovers=DB.handovers.concat(removedHandovers);
+        autosave(true); renderAdmin(); showMsg("已撤销删除");
+      });
+    });
+}
+function saveRenameCountry(){
+  var c=getCountry(UI.renameId);
+  var name=document.getElementById("rnName").value.trim();
+  if(!name){ showMsg("请填写国家名称"); document.getElementById("rnName").focus(); return; }
+  if(DB.countries.some(function(x){return x.id!==c.id&&x.name===name;})){
+    showMsg("「"+name+"」已经在列表里了"); return;
+  }
+  c.name=name;
+  autosave(true);
+  document.getElementById("renameMask").classList.remove("open");
+  renderAdmin(); showMsg("国家已改名为「"+name+"」");
+}
+/* ===== 数据包导出 / 导入：换设备、换链接迁移 ===== */
+function downloadJson(obj,filename){
+  var blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+}
+function exportDataPackage(silent){
+  var pkg={app:"overseas-progress-system",schemaVersion:2,exportedAt:dateNow()+" "+timeNow(),data:serializeDB(DB)};
+  downloadJson(pkg,"海外事业部进展数据包_"+dateNow()+".json");
+  if(!silent) showMsg("数据包已导出，换设备后在管理设置导入即可恢复");
+}
+function importDataPackage(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var parsed=null;
+    try{ parsed=JSON.parse(String(reader.result||"")); }catch(e){}
+    var data=parsed&&(parsed.data||parsed);
+    if(!data||!Array.isArray(data.countries)||!Array.isArray(data.records)||!data.countries.length){
+      showMsg("这个文件不是有效的数据包，未做任何修改"); return;
+    }
+    askConfirm("导入数据包并覆盖当前数据？",
+      "数据包含 "+data.countries.length+" 个国家、"+data.records.length+" 条动态"+
+      (parsed.exportedAt?("（导出于 "+parsed.exportedAt+"）"):"")+
+      "。导入前会自动备份当前数据（下载备份文件并在本机留存），确认后才替换。",
+      "备份并导入",function(){
+        try{ localStorage.setItem(KEY+"_backup",JSON.stringify(serializeDB(DB))); }catch(e){}
+        downloadJson({app:"overseas-progress-system",schemaVersion:2,exportedAt:dateNow()+" "+timeNow(),data:serializeDB(DB)},
+          "导入前自动备份_"+dateNow()+".json");
+        DB=data;
+        if(!DB.handovers) DB.handovers=[];
+        normalizeDB();
+        UI.countryId=DB.countries[0].id;
+        UI.viewMode=!!DB.viewMode; applyViewMode();
+        if(!Store.save(DB)){ showMsg("导入后保存失败：本机存储已满，请减少照片后重试"); return; }
+        renderAdmin();
+        showMsg("导入完成："+DB.countries.length+" 个国家、"+DB.records.length+" 条动态已恢复");
+      });
+  };
+  reader.readAsText(file);
 }
 function openTransfer(id){
   UI.transferId=id; var c=getCountry(id);
@@ -2133,11 +3143,11 @@ function compress(file,cb){
   r.onload=function(){
     var img=new Image();
     img.onload=function(){
-      var max=1000,w=img.width,h=img.height;
+      var max=800,w=img.width,h=img.height;
       if(w>max||h>max){ var k=Math.min(max/w,max/h); w=Math.round(w*k); h=Math.round(h*k); }
       var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
       cv.getContext("2d").drawImage(img,0,0,w,h);
-      cb(cv.toDataURL("image/jpeg",.75));
+      cb(cv.toDataURL("image/jpeg",.6));
     };
     img.src=r.result;
   };
@@ -2146,14 +3156,14 @@ function compress(file,cb){
 
 Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"),function(b){
   b.onclick=function(){
-    if(b.getAttribute("data-page")==="entry"){ UI.entryMode="guide"; UI.entryStep=1; }
+    if(b.getAttribute("data-page")==="entry"){ UI.entryMode="guide"; }
     showPage(b.getAttribute("data-page"));
   };
 });
 function bindGoto(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(el){
     el.onclick=function(){ var t=el.getAttribute("data-goto");
-      if(t==="entry"){ UI.entryMode="guide"; UI.entryStep=1; }
+      if(t==="entry"){ UI.entryMode="guide"; }
       showPage(t); };
   });
 }
@@ -2161,32 +3171,42 @@ bindGoto();
 Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){
   b.onclick=function(){ document.getElementById(b.getAttribute("data-close")).classList.remove("open"); };
 });
-document.getElementById("btnHeroGuide").onclick=function(){ startGuide(UI.countryId,null,1); };
+document.getElementById("btnHeroGuide").onclick=function(){ startGuide(UI.countryId,null,"partner"); };
 document.getElementById("btnHeroQuick").onclick=function(){ UI.entryMode="quick"; showPage("entry"); };
 document.getElementById("tabGuide").onclick=function(){ UI.entryMode="guide"; renderEntry(); };
 document.getElementById("tabQuick").onclick=function(){ UI.entryMode="quick"; renderEntry(); };
 document.getElementById("btnVoice").onclick=function(){ document.getElementById("voiceMask").classList.add("open"); };
 document.getElementById("qPhotoFile").onchange=function(e){
-  var key=UI.countryId+"_"+UI.guideDim, qi=UI.photoTarget;
-  if(!UI.qPhotos[key]) UI.qPhotos[key]={};
-  if(!UI.qPhotos[key][qi]) UI.qPhotos[key][qi]=[];
+  var c=getCountry(UI.countryId), p=activePartner(c), qi=UI.photoTarget;
+  if(!p.cardPhotos[UI.guideDim]) p.cardPhotos[UI.guideDim]={};
+  if(!p.cardPhotos[UI.guideDim][qi]) p.cardPhotos[UI.guideDim][qi]=[];
   Array.prototype.slice.call(e.target.files||[]).forEach(function(f){
     compress(f,function(d){
-      UI.qPhotos[key][qi].push(d);
-      document.getElementById("qPhotoPreview").innerHTML=UI.qPhotos[key][qi].map(function(p){return '<img src="'+p+'" alt="已附照片">';}).join("");
-      renderQAPanel();
+      p.cardPhotos[UI.guideDim][qi].push(d);
+      var card=findCard(UI.guideDim);
+      trackChange(p,"photo:"+UI.guideDim+":"+qi,(card?card.title:UI.guideDim)+" Q"+(qi+1)+" 现场照片","","已附 "+p.cardPhotos[UI.guideDim][qi].length+" 张","calc");
+      autosave(true);
+      document.getElementById("qPhotoPreview").innerHTML=p.cardPhotos[UI.guideDim][qi].filter(function(x){return !!safeImgSrc(x);}).map(function(src){return '<img src="'+esc(safeImgSrc(src))+'" alt="已附照片">';}).join("");
+      renderGuide(true);
     });
   });
 };
-document.getElementById("eCountry").onchange=syncOwner;
-["eType","eTitle","eFacts","eJudgment","eEvidence","eAuthor"].forEach(function(id){
-  document.getElementById(id).oninput=updatePreview;
-  document.getElementById(id).onchange=updatePreview;
+document.getElementById("eCountry").onchange=function(){ syncOwner(); saveQuickDraft(); };
+document.getElementById("ePartner").onchange=function(){ saveQuickDraft(); updatePreview(); };
+document.getElementById("eSection").onchange=function(){ saveQuickDraft(); };
+document.getElementById("eDate").onchange=function(){ saveQuickDraft(); };
+document.getElementById("eType").onchange=function(){
+  var t=document.getElementById("eType").value;
+  document.getElementById("eSection").value=isVisit(t)?"partner":"none";
+  saveQuickDraft(); updatePreview();
+};
+["eTitle","eFacts","eJudgment","eEvidence","eAuthor"].forEach(function(id){
+  document.getElementById(id).oninput=function(){ updatePreview(); saveQuickDraft(); };
 });
 document.getElementById("ePhotos").onchange=function(e){
   Array.prototype.slice.call(e.target.files||[]).forEach(function(f){
     compress(f,function(d){ UI.pendingPhotos.push(d);
-      document.getElementById("ePreviews").innerHTML=UI.pendingPhotos.map(function(p){return '<img src="'+p+'" alt="待保存照片">';}).join("");
+      document.getElementById("ePreviews").innerHTML=UI.pendingPhotos.filter(function(x){return !!safeImgSrc(x);}).map(function(p){return '<img src="'+esc(safeImgSrc(p))+'" alt="待保存照片">';}).join("");
     });
   });
 };
@@ -2199,40 +3219,64 @@ document.getElementById("heroFile").onchange=function(e){
 document.getElementById("btnSaveEntry").onclick=function(){
   var title=document.getElementById("eTitle").value.trim();
   var evidence=document.getElementById("eEvidence").value.trim();
-  if(!title){ showMsg("请填写一句话标题"); return; }
-  if(!evidence){ showMsg("请填写依据 / 来源，确保记录可追溯"); return; }
+  if(!title){ showMsg("请填写一句话标题"); document.getElementById("eTitle").focus(); return; }
+  if(!evidence){ showMsg("请填写依据 / 来源，确保记录可追溯"); document.getElementById("eEvidence").focus(); return; }
+  var qdate=document.getElementById("eDate").value;
+  if(qdate&&!validDateStr(qdate)){ showMsg("记录日期格式不对，请用日期控件选择"); document.getElementById("eDate").focus(); return; }
+  if(!checkLen(document.getElementById("eTitle"),80,"标题")) return;
+  if(!checkLen(document.getElementById("eFacts"),2000,"客观记录")) return;
   var cid=document.getElementById("eCountry").value;
-  var rec={id:"r"+Date.now(),countryId:cid,date:document.getElementById("eDate").value||dateNow(),
-    type:document.getElementById("eType").value,dimension:null,title:title,
+  var c=getCountry(cid);
+  var rec={id:"r"+Date.now(),countryId:cid,partnerId:document.getElementById("ePartner").value||c.activePartnerId,
+    date:document.getElementById("eDate").value||dateNow(),ts:Date.now(),
+    type:document.getElementById("eType").value,dimension:null,
+    section:document.getElementById("eSection").value,title:title,
     facts:document.getElementById("eFacts").value.trim(),judgment:document.getElementById("eJudgment").value.trim(),
-    author:document.getElementById("eAuthor").value.trim()||getCountry(cid).owner,
+    author:document.getElementById("eAuthor").value.trim()||c.owner,
     createdAt:dateNow()+" "+timeNow(),evidence:evidence,photos:UI.pendingPhotos.slice(),
-    voice:{status:"移动端待接入",transcript:null,audioRef:null,duration:null}};
-  DB.records.push(rec); Store.save(DB);
+    voice:{status:"移动端待接入",transcript:null,audioRef:null,duration:null},
+    published:true,isDemo:false};
+  DB.records.push(rec);
+  c.everPublished=true;
+  DB.quickDraft={countryId:cid};
+  autosave(true);
   ["eTitle","eFacts","eJudgment","eEvidence"].forEach(function(id){ document.getElementById(id).value=""; });
   document.getElementById("ePreviews").innerHTML=""; UI.pendingPhotos=[];
-  UI.countryId=cid; UI.filterType="全部"; UI.filterDim="all"; openCountry(cid);
-  showSaved("已保存，汇报报告已更新",cid);
+  UI.countryId=cid;
+  updatePreview();
+  showSaved("已发布，最新动态已更新"+(isVisit(rec.type)?"，已计入合作商往来":""),cid,rec.id);
 };
 document.getElementById("cSwitch").onchange=function(e){ openCountry(e.target.value); };
 document.getElementById("btnSaveTransfer").onclick=function(){
   var to=document.getElementById("tTo").value.trim();
   if(!to){ showMsg("请填写新录入责任人"); return; }
   var c=getCountry(UI.transferId), from=c.owner;
+  var note=document.getElementById("tNote").value.trim();
   c.owner=to; c.ownerStatus="handed_over"; c.handoverDate=document.getElementById("tDate").value||dateNow();
-  DB.handovers.push({id:"h"+Date.now(),countryId:c.id,from:from,to:to,date:c.handoverDate,note:document.getElementById("tNote").value.trim()});
-  Store.save(DB); document.getElementById("transferMask").classList.remove("open"); renderAdmin();
+  DB.handovers.push({id:"h"+Date.now(),countryId:c.id,from:from,to:to,date:c.handoverDate,note:note});
+  var rec={id:"r"+Date.now(),countryId:c.id,partnerId:c.activePartnerId,date:c.handoverDate,ts:Date.now(),
+    type:"责任人交接",dimension:null,section:"none",
+    title:"录入责任人交接："+from+" → "+to,
+    facts:note||"交接范围与待办事项未填写备忘。",
+    judgment:"",author:from,createdAt:dateNow()+" "+timeNow(),
+    evidence:"管理设置 · 责任人交接",photos:[],voice:null,published:true,isDemo:false};
+  DB.records.push(rec);
+  c.everPublished=true;
+  autosave(true);
+  document.getElementById("transferMask").classList.remove("open"); renderAdmin();
+  showSaved("交接已保存，交接说明已落一条动态",c.id,rec.id);
 };
 document.getElementById("searchBox").oninput=function(e){
   var q=e.target.value.trim(); if(!q) return;
   var hit=sortedRecords().filter(function(r){return (r.title+r.facts+r.judgment+r.evidence+cname(r.countryId)).indexOf(q)>=0;})[0];
-  if(hit) openCountry(hit.countryId);
+  if(hit) viewRecord(hit.id);
 };
 document.getElementById("lightbox").onclick=function(){ this.classList.remove("open"); };
-["voiceMask","photoMask","transferMask","newCountryMask"].forEach(function(id){
+["voiceMask","photoMask","transferMask","newCountryMask","publishMask"].forEach(function(id){
   document.getElementById(id).onclick=function(e){ if(e.target===this) this.classList.remove("open"); };
 });
 
+document.getElementById("btnDoPublish").onclick=doPublish;
 document.getElementById("btnAddCountryQuick").onclick=openNewCountry;
 function openNewCountry(){
   var existing={}; DB.countries.forEach(function(c){ existing[c.name]=1; });
@@ -2265,7 +3309,7 @@ document.getElementById("btnSaveCountry").onclick=function(){
   var catalogHit=COUNTRY_CATALOG.filter(function(x){return x[1]===name;})[0];
   var mode=document.getElementById("ncMode").value.trim()||"初步接触，合作模式待定";
   var id="c"+Date.now().toString(36);
-  DB.countries.push(normalizeCountry({id:id,name:name,flag:catalogHit?catalogHit[0]:(manual?"":v[0]),mode:mode,stage:0,stageLabel:"接触",
+  DB.countries.push(normalizeCountry({id:id,name:name,flag:catalogHit?catalogHit[0]:(manual?"":v[0]),mode:mode,stage:0,stageLabel:"接触",isSeed:false,everPublished:false,
     owner:"领导本人（开拓者）",ownerStatus:"exploring",handoverDate:null,
     milestones:[
       {label:"接触当地合作伙伴",stage:0,done:false},
@@ -2274,13 +3318,13 @@ document.getElementById("btnSaveCountry").onclick=function(){
       {label:"筹备与交付准备",stage:3,done:false},
       {label:"开业 / 交付",stage:4,done:false}
     ],photo:null}));
-  Store.save(DB); UI.entryStep=1;
-  UI.countryId=id; UI.answers={}; UI.qPhotos={};
+  UI.countryId=id; UI.judgeOpen=false; UI.deleteArm="";
+  DB.quickDraft={countryId:id};
+  autosave(true);
   document.getElementById("newCountryMask").classList.remove("open");
-  renderDashboard(); renderAdmin();
-  if(UI.entryMode==="quick"){ renderQuickForm(); }
-  else { renderGuide(); }
-  showMsg("已新增「"+name+"」，探索中 · 接触阶段，可开始录入");
+  if(UI.entryMode==="quick"&&UI.page==="entry"){ renderQuickForm(); }
+  else { UI.entryMode="guide"; showPage("entry"); }
+  showMsg("已新增「"+name+"」，合作商、判定题、测算卡都是空白。首次发布动态前不计入全盘完整度");
 };
 
 
@@ -2288,7 +3332,7 @@ document.getElementById("btnSaveCountry").onclick=function(){
    导出汇报报告：由已录数据自动组装（概况 / 各国进展 / 待决策与关口 / 下一步）
    周期内无新增如实标注；示例数据保留「示例」；不编造日期、进展与数字
    ========================================================= */
-var RPT = {scope:"all", period:"all", reporter:""};
+var RPT = {scope:"all", period:"week", reporter:""};
 var RPT_PERIODS = {week:"本周", month:"本月", all:"全部记录"};
 
 function rptPad(n){ return String(n).padStart(2,"0"); }
@@ -2329,26 +3373,43 @@ function rptCountries(){
   return c?[c]:DB.countries.slice();
 }
 function rptGateMissing(c){
-  normalizeCountry(c);
+  var p=activePartner(c);
   var out=[];
-  if(!c.coopMode||c.coopMode==="undecided") out.push("合作模式尚未判定（完成第二步判定题并选定模式）");
-  cardsForMode(c.coopMode).forEach(function(card){
-    if(card.gate && cardAnswered(c,card)===0) out.push("关口卡「"+card.title+"」尚未录入");
+  if(!p.coopMode||p.coopMode==="undecided") out.push("合作模式尚未判定（在模式判定区选定模式，或答判定题后选）");
+  cardsForMode(p.coopMode).forEach(function(card){
+    if(card.gate && cardAnswered(c,card,p)===0) out.push("关口卡「"+card.title+"」尚未录入");
   });
-  judgeMode(c).warnings.forEach(function(w){ out.push(w.text); });
+  judgeMode(c,p).warnings.forEach(function(w){ out.push(w.text); });
   return out;
 }
 function rptNextActions(c){
-  normalizeCountry(c);
+  var p=activePartner(c);
   var out=[];
   var nextMs=(c.milestones||[]).filter(function(m){return !m.done;})[0];
   if(nextMs) out.push("推进里程碑「"+nextMs.label+"」（当前阶段："+(c.stageLabel||STAGES[c.stage]||"")+"）");
   var gates=rptGateMissing(c);
   if(gates.length) out.push("补齐关口缺失："+gates[0]+(gates.length>1?("，等共 "+gates.length+" 项"):""));
-  var mq=JUDGE_QUESTIONS.filter(function(q){return c.modeAnswers[q[0]];}).length;
+  var mq=JUDGE_QUESTIONS.filter(function(q){return p.modeAnswers[q[0]]&&p.demoJudge.indexOf(q[0])<0;}).length;
   if(mq<JUDGE_QUESTIONS.length) out.push("补齐模式判定题（已答 "+mq+"/"+JUDGE_QUESTIONS.length+"），把出资、团队、库存、收益与退出谈清落字");
-  if(!c.partner.pubVerify||c.partner.pubVerify==="未核验") out.push("完成合作商公开信息核验（检索回填来源链接与摘要，并标注核验状态）");
+  if(!filledVal(p.pubVerify)) out.push("完成合作商公开信息核验（检索回填来源链接与摘要，并标注核验状态）");
+  if((p.pendingChanges||[]).length) out.push("有 "+p.pendingChanges.length+" 项档案变更未发布，发布为动态后才进汇报");
   if(c.ownerStatus==="exploring") out.push("探索期由领导本人录入；找到国家负责人后在管理设置完成交接");
+  return out;
+}
+function rptPartnerSummaries(c){
+  return c.partners.filter(function(pp){return pp.publishedSnapshot;})
+    .map(function(pp){ return summaryText(pp.publishedSnapshot); });
+}
+function rptPeriodChanges(d,c){
+  var seen={}, out=[];
+  rptRecordsOf(d,c.id).forEach(function(r){
+    (r.changeItems||[]).forEach(function(ch){
+      var k=(r.partnerId||"")+":"+ch.key;
+      if(seen[k]) return; seen[k]=1;
+      var to=String(ch.to||"（清空）"); if(to.length>80) to=to.slice(0,80)+"…";
+      out.push(ch.label+"："+to);
+    });
+  });
   return out;
 }
 function rptData(){
@@ -2357,10 +3418,13 @@ function rptData(){
   var ids={}; countries.forEach(function(c){ids[c.id]=1;});
   var records=sortedRecords().filter(function(r){ return ids[r.countryId] && rptInPeriod(r,range); });
   var visits=records.filter(function(r){return isVisit(r.type);});
+  var invalidDateCount=range.start?sortedRecords().filter(function(r){
+    return ids[r.countryId]&&!r.isDemo&&!validDateStr(r.date);
+  }).length:0;
   var modeDone=countries.filter(function(c){return c.coopMode&&c.coopMode!=="undecided";}).length;
   var scopeName = RPT.scope==="all" ? "各国" : countries[0].name;
   return {
-    range:range, countries:countries, records:records, visits:visits, modeDone:modeDone,
+    range:range, countries:countries, records:records, visits:visits, modeDone:modeDone, invalidDateCount:invalidDateCount,
     title:"海外事业部"+scopeName+range.titleSuffix,
     exportDate:dateNow(), reporter:(RPT.reporter||"").trim()
   };
@@ -2369,9 +3433,15 @@ function rptRecordsOf(d,cid){ return d.records.filter(function(r){return r.count
 function rptRecordHtml(r,showJudgment){
   var card=r.dimension?findCard(r.dimension):null;
   var html='<li><b>'+esc(r.title)+'</b> <span class="rpt-sub">（'+esc(r.date)+' · '+esc(r.type)+(card?(' · '+esc(card.title||(card.no+card.name))):'')+' · 记录人：'+esc(r.author)+'）</span>';
-  if(r.facts) html+='<div class="rpt-facts">'+esc(r.facts)+'</div>';
-  if(showJudgment && r.judgment) html+='<div class="rpt-judge"><b>领导判断：</b><div class="rpt-facts">'+esc(r.judgment)+'</div></div>';
-  if(r.evidence) html+='<div class="rpt-sub">依据：'+esc(r.evidence)+'</div>';
+  if(r.facts) html+='<div class="rpt-facts">'+esc(truncText(r.facts,300))+'</div>';
+  if(showJudgment && r.judgment) html+='<div class="rpt-judge"><b>领导判断：</b><div class="rpt-facts">'+esc(truncText(r.judgment,200))+'</div></div>';
+  if(r.photos&&r.photos.length){
+    html+='<div class="rpt-sub">现场照片 '+r.photos.length+' 张'+(r.photos.length>4?'（报告附前 4 张缩略图，其余见系统）':'')+'</div>'+
+      '<div class="rpt-photos">'+r.photos.filter(function(x){return !!safeImgSrc(x);}).slice(0,4).map(function(src){
+        return '<img src="'+esc(safeImgSrc(src))+'" alt="现场照片">';
+      }).join("")+'</div>';
+  }
+  if(r.evidence) html+='<div class="rpt-sub">依据：'+esc(truncText(r.evidence,120))+'</div>';
   return html+'</li>';
 }
 function buildReportHtml(flagData){
@@ -2388,8 +3458,9 @@ function buildReportHtml(flagData){
     '<span>导出日期：'+esc(rptDateCN(d.exportDate))+'</span></div></div>';
 
   html+='<h2>一、总体概况</h2>';
-  html+='<p>本报告覆盖 <b>'+d.countries.length+'</b> 个国家，'+(RPT.period==="all"?'累计已录入记录':'本期新增记录')+' <b>'+d.records.length+'</b> 条，其中合作伙伴往来 <b>'+d.visits.length+'</b> 次；合作模式已判定 <b>'+d.modeDone+' / '+d.countries.length+'</b> 个国家。以下内容由已录入数据自动汇总。周期内无新增记录的国家如实标注。</p>';
-  html+='<div class="rpt-table-wrap"><table><thead><tr><th>国家</th><th>合作模式</th><th>阶段</th><th>四项完整度（档案·判定·测算·风险）</th><th>录入责任人</th><th>'+(RPT.period==="all"?'累计记录':'本期新增')+'</th></tr></thead><tbody>';
+  if(d.invalidDateCount) html+='<p class="rpt-sub">另有 '+d.invalidDateCount+' 条已发布动态日期格式异常，未计入本期，请在动态中编辑修正日期。</p>';
+  html+='<p>本报告覆盖 <b>'+d.countries.length+'</b> 个国家，'+(RPT.period==="all"?'累计已发布动态':'本期已发布动态')+' <b>'+d.records.length+'</b> 条，其中合作伙伴往来 <b>'+d.visits.length+'</b> 次；合作模式已判定 <b>'+d.modeDone+' / '+d.countries.length+'</b> 个国家。未发布草稿不进报告。周期内无新增记录的国家如实标注。</p>';
+  html+='<div class="rpt-table-wrap"><table><thead><tr><th>国家</th><th>合作模式</th><th>阶段</th><th>完整度（档案·判定·测算·风险单列）</th><th>录入责任人</th><th>'+(RPT.period==="all"?'累计记录':'本期新增')+'</th></tr></thead><tbody>';
   d.countries.forEach(function(c){
     normalizeCountry(c);
     var comp=completeness(c).map(function(x){return x.pct+"%";}).join(" · ");
@@ -2405,15 +3476,19 @@ function buildReportHtml(flagData){
     var visits=list.filter(function(r){return isVisit(r.type);});
     var judges=list.filter(function(r){return !!r.judgment;});
     html+='<div class="rpt-country"><h3>'+(idx+1)+'. '+flagFor(c)+esc(c.name)+'（'+esc(modeName(c.coopMode))+' · '+esc(c.stageLabel||STAGES[c.stage]||"")+'）</h3>';
-    html+='<p class="rpt-sub">合作方式：'+esc(c.mode)+'；合作商：'+esc(c.partner.pNameCn||c.partner.pNameEn||"未建档")+'；录入责任人：'+esc(c.owner)+'（'+(c.ownerStatus==="exploring"?"探索中，领导本人录入":"已交接，国家负责人录入")+'）。</p>';
+    var summaries=rptPartnerSummaries(c);
+    var changes=rptPeriodChanges(d,c);
+    html+='<p class="rpt-sub">合作方式：'+esc(c.mode)+'；录入责任人：'+esc(c.owner)+'（'+(c.ownerStatus==="exploring"?"探索中，领导本人录入":"已交接，国家负责人录入")+'）。</p>';
+    html+='<h4>合作商档案摘要</h4>'+(summaries.length?'<ul>'+summaries.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>':'<p class="rpt-none">合作商档案尚未发布，未发布草稿不进报告。</p>');
+    if(changes.length) html+='<h4>本期档案变更</h4><ul>'+changes.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
     if(!list.length){
-      html+='<p class="rpt-none">本期无新增记录。</p></div>';
+      html+='<p class="rpt-none">本期无新增已发布动态。</p></div>';
       return;
     }
     html+='<h4>最新动态</h4>'+(latest.length?'<ul>'+latest.map(function(r){return rptRecordHtml(r,false);}).join("")+'</ul>':'<p class="rpt-none">本期无最新动态记录。</p>');
     html+='<h4>合作伙伴往来</h4>'+(visits.length?'<ul>'+visits.map(function(r){return rptRecordHtml(r,false);}).join("")+'</ul>':'<p class="rpt-none">本期无合作伙伴往来记录。</p>');
     html+='<h4>领导判断与关键投入</h4>'+(judges.length?'<ul>'+judges.map(function(r){
-      return '<li><b>'+esc(r.title)+'</b> <span class="rpt-sub">（'+esc(r.date)+' · '+esc(r.author)+'）</span><div class="rpt-judge"><div class="rpt-facts">'+esc(r.judgment)+'</div></div></li>';
+      return '<li><b>'+esc(r.title)+'</b> <span class="rpt-sub">（'+esc(r.date)+' · '+esc(r.author)+'）</span><div class="rpt-judge"><div class="rpt-facts">'+esc(truncText(r.judgment,200))+'</div></div></li>';
     }).join("")+'</ul>':'<p class="rpt-none">本期无领导判断记录。</p>');
     html+='</div>';
   });
@@ -2437,7 +3512,7 @@ function buildReportHtml(flagData){
       (acts.length?'<ul>'+acts.map(function(a){return '<li>'+esc(a)+'</li>';}).join("")+'</ul>':'<p class="rpt-none">暂无待推进事项。</p>');
   });
 
-  html+='<div class="rpt-foot">本报告按已录入数据自动生成（导出日期：'+esc(rptDateCN(d.exportDate))+'）。报告中的「示例」内容为演示数据，不代表真实合作信息；正式汇报前请核对各国最新录入。</div>';
+  html+='<div class="rpt-foot">本报告按已发布动态自动生成，未发布草稿不进报告（导出日期：'+esc(rptDateCN(d.exportDate))+'）。报告中的「示例」内容为演示数据，不代表真实合作信息；正式汇报前请核对各国最新录入。</div>';
   html+='</div>';
   return html;
 }
@@ -2448,11 +3523,12 @@ function buildReportText(){
   L.push("汇报周期："+d.range.label+(d.reporter?("　汇报人："+d.reporter):"")+"　导出日期："+rptDateCN(d.exportDate));
   L.push("");
   L.push("一、总体概况");
-  L.push("覆盖 "+d.countries.length+" 个国家，"+(RPT.period==="all"?"累计已录入记录":"本期新增记录")+" "+d.records.length+" 条，合作伙伴往来 "+d.visits.length+" 次，合作模式已判定 "+d.modeDone+"/"+d.countries.length+" 个国家。");
+  if(d.invalidDateCount) L.push("另有 "+d.invalidDateCount+" 条已发布动态日期格式异常，未计入本期，请在动态中编辑修正日期。");
+  L.push("覆盖 "+d.countries.length+" 个国家，"+(RPT.period==="all"?"累计已发布动态":"本期已发布动态")+" "+d.records.length+" 条，合作伙伴往来 "+d.visits.length+" 次，合作模式已判定 "+d.modeDone+"/"+d.countries.length+" 个国家。未发布草稿不进报告。");
   d.countries.forEach(function(c){
     normalizeCountry(c);
     var comp=completeness(c).map(function(x){return x.pct+"%";}).join("·");
-    L.push("- "+c.name+"｜"+modeName(c.coopMode)+"｜"+(c.stageLabel||STAGES[c.stage]||"")+"｜四项完整度 "+comp+"（均值 "+compAvg(c)+"%）｜录入责任人："+c.owner+"｜"+(RPT.period==="all"?"累计记录":"本期新增")+" "+rptRecordsOf(d,c.id).length+" 条");
+    L.push("- "+c.name+"｜"+modeName(c.coopMode)+"｜"+(c.stageLabel||STAGES[c.stage]||"")+"｜完整度 "+comp+"（均值 "+compAvg(c)+"%，风险单列）｜录入责任人："+c.owner+"｜"+(RPT.period==="all"?"累计已发布":"本期已发布")+" "+rptRecordsOf(d,c.id).length+" 条");
   });
   L.push("");
   L.push("二、各国进展");
@@ -2463,16 +3539,22 @@ function buildReportText(){
     var visits=list.filter(function(r){return isVisit(r.type);});
     var judges=list.filter(function(r){return !!r.judgment;});
     L.push((idx+1)+". "+c.name+"（"+modeName(c.coopMode)+" · "+(c.stageLabel||STAGES[c.stage]||"")+"）");
-    L.push("合作方式："+c.mode+"；合作商："+(c.partner.pNameCn||c.partner.pNameEn||"未建档")+"；录入责任人："+c.owner);
-    if(!list.length){ L.push("本期无新增记录。"); L.push(""); return; }
+    L.push("合作方式："+c.mode+"；录入责任人："+c.owner);
+    var summaries=rptPartnerSummaries(c);
+    var changes=rptPeriodChanges(d,c);
+    L.push("【合作商档案摘要】");
+    if(summaries.length) summaries.forEach(function(x){ L.push("- "+x); });
+    else L.push("合作商档案尚未发布，未发布草稿不进报告。");
+    if(changes.length){ L.push("【本期档案变更】"); changes.forEach(function(x){ L.push("- "+x); }); }
+    if(!list.length){ L.push("本期无新增已发布动态。"); L.push(""); return; }
     L.push("【最新动态】");
-    if(latest.length) latest.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.type+" · "+r.author+"）"); if(r.facts) L.push("  "+r.facts.replace(/\n/g,"\n  ")); });
+    if(latest.length) latest.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.type+" · "+r.author+"）"); if(r.facts) L.push("  "+truncText(r.facts,300).replace(/\n/g,"\n  ")); if(r.photos&&r.photos.length) L.push("  现场照片 "+r.photos.length+" 张（见系统/Word 版）"); });
     else L.push("本期无最新动态记录。");
     L.push("【合作伙伴往来】");
-    if(visits.length) visits.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.type+" · "+r.author+"）"); if(r.facts) L.push("  "+r.facts.replace(/\n/g,"\n  ")); });
+    if(visits.length) visits.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.type+" · "+r.author+"）"); if(r.facts) L.push("  "+truncText(r.facts,300).replace(/\n/g,"\n  ")); if(r.photos&&r.photos.length) L.push("  现场照片 "+r.photos.length+" 张（见系统/Word 版）"); });
     else L.push("本期无合作伙伴往来记录。");
     L.push("【领导判断与关键投入】");
-    if(judges.length) judges.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.author+"）"); L.push("  "+String(r.judgment).replace(/\n/g,"\n  ")); });
+    if(judges.length) judges.forEach(function(r){ L.push("- "+r.title+"（"+r.date+" · "+r.author+"）"); L.push("  "+truncText(r.judgment,200).replace(/\n/g,"\n  ")); });
     else L.push("本期无领导判断记录。");
     L.push("");
   });
@@ -2495,7 +3577,7 @@ function buildReportText(){
     else L.push("- 暂无待推进事项。");
   });
   L.push("");
-  L.push("（本报告按已录入数据自动生成。「示例」内容为演示数据，正式汇报前请核对最新录入。）");
+  L.push("（本报告按已发布动态自动生成，未发布草稿不进报告。「示例」内容为演示数据，正式汇报前请核对最新发布。）");
   return L.join("\n");
 }
 function renderReportPage(){
@@ -2522,19 +3604,22 @@ function updateReportPreview(){
 }
 function openReport(scope,period){
   if(scope) RPT.scope=scope;
-  if(period) RPT.period=period;
+  RPT.period=period||"week";
   document.body.classList.remove("printing");
   showPage("report");
 }
-function showSaved(msg,countryId){
+function showSaved(msg,countryId,recordId){
   var t=document.getElementById("toastAction");
   document.getElementById("toastActionTxt").textContent=msg;
+  var btn=document.getElementById("toastActionBtn");
+  btn.textContent=recordId?"查看该条":"查看本周汇报";
   t.classList.add("show");
   clearTimeout(t._h);
   t._h=setTimeout(function(){ t.classList.remove("show"); },8000);
-  document.getElementById("toastActionBtn").onclick=function(){
+  btn.onclick=function(){
     t.classList.remove("show");
-    openReport(countryId||"all","week");
+    if(recordId) viewRecord(recordId);
+    else openReport(countryId||"all","week");
   };
 }
 function rptFileBase(){
@@ -2571,6 +3656,8 @@ function downloadWord(){
       '.flag{width:22px;height:15px;vertical-align:-2px;margin-right:4px}'+
       '.flag-plate{display:inline-block;border:1px solid #d5dde8;background:#eef2f7;color:#5b6b7f;font-size:9pt;text-align:center;line-height:15px}'+
       '.gate-miss-txt{color:#b42318;font-weight:bold}'+
+      '.rpt-photos img{width:110px;height:82px;object-fit:cover;margin:2pt 4pt 2pt 0;border:1px solid #999}'+
+      'table{table-layout:fixed}td,th{word-break:break-word}'+
       '.rpt-foot{margin-top:24pt;border-top:1px solid #999;padding-top:8pt;font-size:10pt;color:#666}'+
       '@page{margin:2.2cm 2cm}'+
       '</style></head><body>'+body+'</body></html>';
@@ -2614,16 +3701,19 @@ function printReport(){
   document.getElementById("printSheet").innerHTML='<div class="rpt-paper">'+buildReportHtml()+'</div>';
   document.body.classList.add("printing");
   window.scrollTo(0,0);
-  setTimeout(function(){ try{ window.print(); }catch(e){} },350);
+  showMsg("已进入打印版式，用浏览器菜单打印或另存 PDF");
 }
 document.getElementById("btnRptPrint").onclick=printReport;
 document.getElementById("btnRptWord").onclick=downloadWord;
 document.getElementById("btnRptCopy").onclick=copyReportText;
-document.getElementById("btnPrintAgain").onclick=function(){ try{ window.print(); }catch(e){} };
-document.getElementById("btnPrintBack").onclick=function(){
+function exitPrint(){
   document.body.classList.remove("printing");
   showPage("report");
-};
+}
+document.getElementById("btnPrintBack").addEventListener("click",exitPrint);
+document.addEventListener("click",function(e){
+  if(e.target&&e.target.id==="btnPrintBack") exitPrint();
+});
 document.addEventListener("click",function(e){
   var el=e.target.closest?e.target.closest("[data-report]"):null;
   if(!el) return;
@@ -2637,6 +3727,41 @@ document.addEventListener("click",function(e){
 })();
 
 
+
+document.getElementById("confirmOk").onclick=function(){
+  document.getElementById("confirmMask").classList.remove("open");
+  var fn=_confirmFn; _confirmFn=null;
+  if(fn) fn();
+};
+document.getElementById("erSave").onclick=saveEditRecord;
+document.getElementById("rnSave").onclick=saveRenameCountry;
+document.getElementById("stSave").onclick=saveStageAdvance;
+document.getElementById("btnExportData").onclick=function(){ exportDataPackage(false); };
+document.getElementById("btnImportData").onclick=function(){ document.getElementById("importFile").click(); };
+document.getElementById("importFile").onchange=function(e){
+  var f=(e.target.files||[])[0];
+  if(f) importDataPackage(f);
+  e.target.value="";
+};
+document.getElementById("saveFailExport").onclick=function(){
+  document.getElementById("saveFailMask").classList.remove("open");
+  exportDataPackage(false);
+};
+document.getElementById("btnViewMode").onclick=function(){
+  UI.viewMode=!UI.viewMode;
+  DB.viewMode=UI.viewMode;
+  Store.save(DB);
+  applyViewMode();
+  if(UI.viewMode&&UI.page==="entry") showPage("dashboard");
+  else if(UI.page==="dashboard") renderDashboard();
+  else if(UI.page==="country") renderCountry();
+  else if(UI.page==="admin") renderAdmin();
+  showMsg(UI.viewMode?"已切换到查看模式：只读，录入入口已隐藏":"已切换到录入模式");
+};
+["confirmMask","editRecMask","renameMask","stageMask","saveFailMask"].forEach(function(id){
+  document.getElementById(id).onclick=function(e){ if(e.target===this) this.classList.remove("open"); };
+});
+applyViewMode();
 showPage("dashboard");
 </script>
 </body>
